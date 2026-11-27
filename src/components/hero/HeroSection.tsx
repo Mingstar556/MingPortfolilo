@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import { motion, useScroll, useTransform } from "motion/react";
-import { ArrowDown, Code2, Sparkles } from "lucide-react";
+import { ArrowDown, Code2, Sparkles, ShieldCheck } from "lucide-react";
 import HeroThreeCanvas from "@/components/canvas/HeroThreeCanvas";
 import InteractiveNetworkBackground from "@/components/canvas/InteractiveNetworkBackground";
 import InkRevealCharacter from "@/components/hero/InkRevealCharacter";
@@ -131,21 +131,24 @@ export default function HeroSection() {
           className="lg:col-span-6 flex flex-col items-start justify-center text-left order-2 lg:order-1 pt-2 sm:pt-4 lg:pt-0"
         >
           
-          {/* Top Domain Handle Badge (@MINGSTAR.SITE) */}
-          <div className="inline-flex items-center gap-2.5 mb-4 sm:mb-6 px-3.5 py-1.5 rounded-full bg-slate-900/5 border border-slate-900/10 text-[11px] sm:text-xs font-mono font-bold tracking-wider text-[#0A2540] backdrop-blur-sm shadow-xs">
+          {/* Top Domain Handle Badge (@MINGSTAR.SITE) with Live Booking Link */}
+          <a
+            href="#calendar"
+            className="inline-flex items-center gap-2.5 mb-4 sm:mb-6 px-3.5 py-1.5 rounded-full bg-slate-900/5 hover:bg-slate-900/10 border border-slate-900/10 text-[11px] sm:text-xs font-mono font-bold tracking-wider text-[#0A2540] backdrop-blur-sm shadow-xs transition-colors cursor-pointer"
+          >
             <span className="relative flex h-2 w-2">
               <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
               <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
             </span>
             <span>FREELANCE WEB DEVELOPER</span>
             <span className="text-slate-300">•</span>
-            <span className="text-emerald-700 font-semibold">ACCEPTING CLIENTS</span>
-          </div>
+            <span className="text-emerald-700 font-semibold">1 SLOT OPEN FOR DEC</span>
+          </a>
 
           {/* Main Giant Headline: Commercial & Client-Focused */}
           <div className="relative mb-3 sm:mb-5">
             <h1 className="font-display font-black text-4xl xs:text-5xl sm:text-6xl md:text-7xl lg:text-[6.8rem] leading-[0.92] sm:leading-[0.9] tracking-[-0.035em] text-[#0A2540] select-none uppercase">
-              HIGH-IMPACT<br />
+              HIGH-CONVERTING<br />
               <span className="text-amber-500">WEBSITES</span>
             </h1>
           </div>
@@ -157,14 +160,14 @@ export default function HeroSection() {
                 MING STAR
               </span>
               <span className="text-[10px] sm:text-xs font-mono text-amber-400 font-semibold">
-                BUILD &bull; LAUNCH &bull; GROW
+                BUILD &bull; LAUNCH &bull; SCALE
               </span>
             </div>
           </div>
 
           {/* Direct Value-Proposition Copy: Focused on Client ROI & Results */}
           <p className="max-w-lg text-slate-600 text-sm sm:text-base lg:text-lg leading-relaxed mb-6 sm:mb-8 font-sans">
-            I help businesses, startup founders, and brands turn visitors into paying customers with ultra-fast web applications, custom marketing websites, and smooth 60 FPS digital experiences.
+            I help business owners, e-commerce brands, and startup founders turn mobile visitors from TikTok &amp; social media into paying customers with lightning-fast web apps, zero-friction checkouts, and 60 FPS mobile design.
           </p>
 
           {/* High-Converting Action CTAs */}
@@ -178,11 +181,11 @@ export default function HeroSection() {
             </a>
 
             <a
-              href="#projects"
+              href="#case-study"
               className="inline-flex items-center justify-center gap-2.5 px-6 sm:px-7 py-3.5 min-h-[48px] rounded-full bg-[#0A2540] hover:bg-[#07192C] text-white text-xs sm:text-sm font-semibold tracking-wide shadow-sm hover:shadow-md active:scale-95 transition-all duration-200 cursor-pointer"
             >
-              <Code2 className="w-4 h-4 text-amber-400" />
-              <span>See Proof Of Work</span>
+              <ShieldCheck className="w-4 h-4 text-emerald-400" />
+              <span>Sompheareak.com Proof</span>
             </a>
           </div>
 

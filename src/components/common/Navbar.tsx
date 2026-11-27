@@ -11,7 +11,9 @@ import {
   Cpu, 
   Briefcase, 
   Mail, 
-  Phone 
+  Phone,
+  ShieldCheck,
+  Calendar
 } from "lucide-react";
 import { TelegramIcon, TiktokIcon, GithubIcon } from "@/components/common/BrandIcons";
 
@@ -34,10 +36,11 @@ export default function Navbar() {
   }
 
   const navLinks: NavItem[] = [
-    { id: "about", name: "About", href: "/#about", icon: User, desc: "Why Work With Me" },
-    { id: "skills", name: "Services", href: "/#skills", icon: Cpu, desc: "What I Build For You" },
-    { id: "projects", name: "Portfolio", href: "/#projects", icon: Code2, desc: "Live Showcase Work" },
+    { id: "case-study", name: "Case Study", href: "/#case-study", icon: ShieldCheck, desc: "Sompheareak Proof", badge: "Client" },
+    { id: "calendar", name: "Availability", href: "/#calendar", icon: Calendar, desc: "Live Booking Slots", badge: "1 Open" },
+    { id: "projects", name: "Portfolio", href: "/#projects", icon: Code2, desc: "6 Production Works" },
     { id: "services", name: "Pricing", href: "/#services", icon: Briefcase, desc: "Scopes & Rates" },
+    { id: "about", name: "About", href: "/#about", icon: User, desc: "Why Work With Me" },
     { id: "contact", name: "Hire Me", href: "/#contact", icon: Mail, desc: "Get A Free Quote" },
   ];
 
@@ -45,7 +48,7 @@ export default function Navbar() {
     const handleScroll = () => {
       setScrolled(window.scrollY > 40);
 
-      const sections = ["hero", "about", "skills", "projects", "services", "contact"];
+      const sections = ["hero", "case-study", "calendar", "projects", "services", "about", "skills", "contact"];
       const scrollPos = window.scrollY + 200;
 
       for (const section of sections) {
@@ -295,26 +298,26 @@ export default function Navbar() {
           </div>
 
           {/* Nav Items List with Icons */}
-          <div className="flex flex-col gap-2 py-6">
+          <div className="flex flex-col gap-2 py-4">
             {navLinks.map((link) => {
-              const navId = link.name.toLowerCase();
+              const navId = link.id;
               const isActive = activeSection === navId;
               const Icon = link.icon;
 
               return (
                 <Link
-                  key={link.name}
+                  key={link.id}
                   href={link.href}
                   onClick={() => setMobileMenuOpen(false)}
-                  className={`flex items-center justify-between p-3.5 rounded-2xl transition-all active:scale-[0.98] ${
+                  className={`flex items-center justify-between p-3 rounded-2xl transition-all active:scale-[0.98] ${
                     isActive
                       ? "bg-amber-400 text-[#0A2540] shadow-lg"
                       : "bg-white/5 hover:bg-white/10 text-white"
                   }`}
                 >
-                  <div className="flex items-center gap-3.5">
+                  <div className="flex items-center gap-3">
                     <div
-                      className={`w-9 h-9 rounded-xl flex items-center justify-center ${
+                      className={`w-8 h-8 rounded-xl flex items-center justify-center shrink-0 ${
                         isActive
                           ? "bg-[#0A2540] text-amber-400"
                           : "bg-white/10 text-slate-300"
@@ -323,7 +326,7 @@ export default function Navbar() {
                       <Icon className="w-4 h-4" />
                     </div>
                     <div>
-                      <div className="font-display font-bold text-base leading-snug">
+                      <div className="font-display font-bold text-sm leading-snug">
                         {link.name}
                       </div>
                       <div
@@ -336,7 +339,7 @@ export default function Navbar() {
                     </div>
                   </div>
                   <ArrowUpRight
-                    className={`w-4 h-4 ${
+                    className={`w-4 h-4 shrink-0 ${
                       isActive ? "text-[#0A2540]" : "text-slate-400"
                     }`}
                   />
@@ -346,12 +349,12 @@ export default function Navbar() {
           </div>
 
           {/* Drawer Bottom Actions & Contacts */}
-          <div className="pt-6 border-t border-slate-800 space-y-4">
+          <div className="pt-4 border-t border-slate-800 space-y-3">
             <div className="flex items-center justify-between text-xs font-mono">
-              <span className="text-slate-400">Availability:</span>
+              <span className="text-slate-400">Current Capacity:</span>
               <span className="flex items-center gap-1.5 text-emerald-400 font-bold">
                 <span className="w-2 h-2 rounded-full bg-emerald-400 animate-ping" />
-                Available Q1/Q2
+                1 Slot Open For Dec
               </span>
             </div>
 

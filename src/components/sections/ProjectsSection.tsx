@@ -24,8 +24,46 @@ interface RealProject {
 
 const realProjects: RealProject[] = [
   {
-    id: "star-coffee",
+    id: "sompheareak",
     number: "01",
+    title: "SOMPHEAREAK.COM • E-Commerce & Telegram Dispatch Engine",
+    category: "Verified Client E-Commerce Platform",
+    tagline: "Frictionless Cambodia phone-number checkout with instant Telegram Bot dispatch.",
+    description: "Full-scale custom e-commerce solution for a Cambodian jewelry and collectibles brand. Solved mobile checkout drop-offs by replacing passwords with phone OTP and automating instant order notifications to Telegram with ICT timestamps.",
+    highlights: [
+      "Localized Cambodia phone number OTP authentication (+855)",
+      "Sub-200ms non-blocking Telegram Bot alert microservice on Render",
+      "Mobile-first responsive architecture with iOS safe area and dvh viewport",
+    ],
+    tech: ["Python / Flask", "FastAPI Microservice", "Telegram Bot API", "Render", "PostgreSQL", "Tailwind CSS"],
+    liveUrl: "https://sompheareak.com",
+    githubUrl: "https://github.com/Mingstar556/sompheareakwebsite",
+    badge: "Verified Live Client",
+    imageSrc: "/assets/projects/sompheareak.webp",
+    displayUrl: "sompheareak.com",
+  },
+  {
+    id: "starbooth",
+    number: "02",
+    title: "STARPHOTOBOOTH • Real-Time AR Face-Tracked Photobooth",
+    category: "Mobile-First AR Web App & Native PWA",
+    tagline: "Real-time face-tracked AR effects, multi-shot strip layouts, and instant JPEG export.",
+    description: "Engineered for iOS & Android with @mediapipe/tasks-vision live facial landmark mesh tracking. Features 6 photobooth layouts, 3 strip themes, tactile sound & haptics, and client-side high-resolution JPEG composition without server processing delays.",
+    highlights: [
+      "60 FPS live face tracking with MediaPipe Tasks-Vision",
+      "6 Photobooth layouts with customizable frames & themes",
+      "Offline-ready PWA & Capacitor config for native APK/IPA",
+    ],
+    tech: ["TypeScript", "MediaPipe AR", "HTML5 Canvas", "Tailwind CSS", "Capacitor", "PWA"],
+    liveUrl: "https://github.com/Mingstar556/starphotobooth",
+    githubUrl: "https://github.com/Mingstar556/starphotobooth",
+    badge: "Live AR Mobile App",
+    imageSrc: "/assets/projects/starbooth.webp",
+    displayUrl: "github.com/Mingstar556/starphotobooth",
+  },
+  {
+    id: "star-coffee",
+    number: "03",
     title: "STAR COFFEE • Artisanal Roasters & Brews",
     category: "Interactive E-Commerce & Motion",
     tagline: "Buttery-smooth momentum scrolling and rich dark espresso aesthetics.",
@@ -44,7 +82,7 @@ const realProjects: RealProject[] = [
   },
   {
     id: "star-bakery",
-    number: "02",
+    number: "04",
     title: "Star Bakery Atelier • Heritage Sourdough",
     category: "Luxury Food & Beverage Brand Experience",
     tagline: "Slow stone-hearth fermentation and architectural draft aesthetics.",
@@ -63,7 +101,7 @@ const realProjects: RealProject[] = [
   },
   {
     id: "star-fashion",
-    number: "03",
+    number: "05",
     title: "Star Fashion • Luxury Streetwear & E-Commerce",
     category: "Full-Stack E-Commerce & Merchandising",
     tagline: "High-contrast darkroom aesthetic, live cart state, and Telegram order routing.",
@@ -82,7 +120,7 @@ const realProjects: RealProject[] = [
   },
   {
     id: "visibility-studio",
-    number: "04",
+    number: "06",
     title: "Visibility Studio | Photography & Soundstage",
     category: "Creative Media & Soundstage Studio",
     tagline: "Dark-themed editorial UI engineered for commercial videography.",
@@ -130,7 +168,7 @@ export default function ProjectsSection() {
             </div>
 
             <div className="text-xs font-mono text-slate-500 uppercase tracking-widest font-semibold">
-              4 Production Projects
+              6 Production Projects
             </div>
           </div>
         </FadeUp>
@@ -157,7 +195,11 @@ export default function ProjectsSection() {
                       {/* Dynamic Project Ambient Glow Aura */}
                       <div
                         className={`absolute -inset-2 rounded-2xl sm:rounded-3xl blur-2xl opacity-35 group-hover:opacity-70 transition-opacity duration-500 pointer-events-none -z-10 ${
-                          proj.id === "star-coffee"
+                          proj.id === "sompheareak"
+                            ? "bg-emerald-500/30"
+                            : proj.id === "starbooth"
+                            ? "bg-pink-500/30"
+                            : proj.id === "star-coffee"
                             ? "bg-amber-500/30"
                             : proj.id === "star-bakery"
                             ? "bg-yellow-500/30"
