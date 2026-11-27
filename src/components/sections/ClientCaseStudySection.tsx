@@ -74,15 +74,15 @@ export default function ClientCaseStudySection() {
 
       <div className="max-w-7xl mx-auto relative z-10">
         
-        {/* Editorial Top Bar */}
+        {/* Standardized Editorial Top Bar */}
         <FadeUp>
           <div className="flex flex-col lg:flex-row lg:items-end justify-between mb-12 sm:mb-16 pb-6 border-b border-slate-800 gap-6">
-            <div>
+            <div className="max-w-2xl">
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs font-mono font-bold tracking-wider uppercase mb-3 sm:mb-4">
                 <span className="w-2 h-2 rounded-full bg-emerald-400 animate-ping" />
-                01 // REAL CLIENT CASE STUDY & PROOF
+                01 // VERIFIED CLIENT CASE STUDY
               </div>
-              <h2 className="font-display font-black text-3xl xs:text-4xl sm:text-5xl lg:text-6xl text-white tracking-tight leading-[1.08]">
+              <h2 className="font-display font-black text-3xl sm:text-4xl lg:text-5xl text-white tracking-tight leading-[1.1]">
                 Proven Client Results.<br />
                 <span className="text-amber-400">Sompheareak.com</span>
               </h2>
@@ -93,13 +93,13 @@ export default function ClientCaseStudySection() {
                 href="https://sompheareak.com"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-amber-400 hover:bg-amber-300 text-[#0A2540] text-xs font-mono font-bold tracking-wider transition-all shadow-md active:scale-95"
+                className="inline-flex items-center gap-2 px-5 py-2.5 min-h-[44px] rounded-full bg-amber-400 hover:bg-amber-300 text-[#0A2540] text-xs font-mono font-bold tracking-wider transition-all shadow-md active:scale-95"
               >
                 <span>VISIT SOMPHEAREAK.COM</span>
                 <ExternalLink className="w-3.5 h-3.5" />
               </a>
-              <span className="text-xs font-mono text-slate-400 px-3 py-1.5 rounded-full bg-slate-800/80 border border-slate-700">
-                E-Commerce &bull; Retail Brand
+              <span className="text-xs font-mono text-slate-300 px-3.5 py-2 min-h-[44px] flex items-center rounded-full bg-slate-800/80 border border-slate-700">
+                E-Commerce Platform
               </span>
             </div>
           </div>
@@ -246,9 +246,9 @@ export default function ClientCaseStudySection() {
                 <button
                   onClick={handleSimulateOrder}
                   disabled={isSimulating}
-                  className="px-3 py-1.5 rounded-full bg-sky-500 hover:bg-sky-400 text-white text-[11px] font-mono font-bold tracking-wider active:scale-95 transition-all flex items-center gap-1 cursor-pointer disabled:opacity-50"
+                  className="px-4 py-2 min-h-[44px] rounded-full bg-sky-500 hover:bg-sky-400 text-white text-xs font-mono font-bold tracking-wider active:scale-95 transition-all flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
                 >
-                  <Sparkles className="w-3 h-3" />
+                  <Sparkles className="w-3.5 h-3.5" />
                   <span>{isSimulating ? "Dispatching..." : "Simulate Order"}</span>
                 </button>
               </div>
