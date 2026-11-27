@@ -192,15 +192,15 @@ export default function HeroSection() {
           {/* Quick Metrics Bar - Client Trust Triggers */}
           <div className="mt-8 sm:mt-12 pt-6 sm:pt-8 border-t border-slate-200/80 w-full grid grid-cols-3 gap-2 sm:gap-4 text-left">
             <div>
-              <div className="font-display font-black text-xl xs:text-2xl sm:text-3xl text-[#0A2540]">100%</div>
-              <div className="text-[10px] sm:text-[11px] font-mono text-slate-500 uppercase tracking-wider mt-0.5 leading-tight">IP Code Ownership</div>
+              <div className="font-display font-black text-xl xs:text-2xl sm:text-3xl text-[#0A2540]">2/Mo</div>
+              <div className="text-[10px] sm:text-[11px] font-mono text-slate-500 uppercase tracking-wider mt-0.5 leading-tight">Strict Client Cap</div>
             </div>
             <div>
               <div className="font-display font-black text-xl xs:text-2xl sm:text-3xl text-[#0A2540]">&lt; 1s</div>
-              <div className="text-[10px] sm:text-[11px] font-mono text-slate-500 uppercase tracking-wider mt-0.5 leading-tight">Load Time Guarantee</div>
+              <div className="text-[10px] sm:text-[11px] font-mono text-slate-500 uppercase tracking-wider mt-0.5 leading-tight">Mobile Load Speed</div>
             </div>
             <div>
-              <div className="font-display font-black text-xl xs:text-2xl sm:text-3xl text-emerald-600">24h</div>
+              <div className="font-display font-black text-xl xs:text-2xl sm:text-3xl text-emerald-600">&lt; 12h</div>
               <div className="text-[10px] sm:text-[11px] font-mono text-slate-500 uppercase tracking-wider mt-0.5 leading-tight">Direct Response SLA</div>
             </div>
           </div>

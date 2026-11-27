@@ -48,7 +48,7 @@ export default function Navbar() {
     const handleScroll = () => {
       setScrolled(window.scrollY > 40);
 
-      const sections = ["hero", "case-study", "calendar", "projects", "services", "about", "skills", "contact"];
+      const sections = ["hero", "case-study", "transformation", "comparison", "calendar", "projects", "services", "about", "skills", "contact"];
       const scrollPos = window.scrollY + 200;
 
       for (const section of sections) {

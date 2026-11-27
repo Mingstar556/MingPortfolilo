@@ -7,11 +7,13 @@ import ScrollProgressBar from "@/components/common/ScrollProgressBar";
 import ScrollVelocityMarquee from "@/components/common/ScrollVelocityMarquee";
 import HeroSection from "@/components/hero/HeroSection";
 import ClientCaseStudySection from "@/components/sections/ClientCaseStudySection";
+import TransformationReliefSection from "@/components/sections/TransformationReliefSection";
+import ComparisonTableSection from "@/components/sections/ComparisonTableSection";
 import AvailabilityCalendarSection from "@/components/sections/AvailabilityCalendarSection";
-import AboutSection from "@/components/sections/AboutSection";
-import SkillsSection from "@/components/sections/SkillsSection";
 import ProjectsSection from "@/components/sections/ProjectsSection";
 import ServicesSection from "@/components/sections/ServicesSection";
+import AboutSection from "@/components/sections/AboutSection";
+import SkillsSection from "@/components/sections/SkillsSection";
 import ContactSection from "@/components/sections/ContactSection";
 import MobileQuickActionBar from "@/components/common/MobileQuickActionBar";
 import Footer from "@/components/common/Footer";
@@ -26,6 +28,8 @@ export default function Home() {
         <HeroSection />
         <ScrollVelocityMarquee />
         <ClientCaseStudySection />
+        <TransformationReliefSection />
+        <ComparisonTableSection />
         <AvailabilityCalendarSection />
         <ProjectsSection />
         <ServicesSection />
