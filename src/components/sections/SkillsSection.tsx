@@ -1,14 +1,16 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useRef } from "react";
 import { 
   Cpu, 
   Database, 
   Zap, 
   CheckCircle2, 
-  Layers
+  Layers,
+  ChevronLeft,
+  ChevronRight
 } from "lucide-react";
-import { FadeUp, StaggerContainer, StaggerItem } from "@/components/common/ScrollReveal";
+import { FadeUp } from "@/components/common/ScrollReveal";
 import InteractiveNetworkBackground from "@/components/canvas/InteractiveNetworkBackground";
 
 interface DeliverablePillar {
@@ -137,11 +139,27 @@ const deliverablesData: DeliverablePillar[] = [
 ];
 
 export default function SkillsSection() {
-  const [activeCategory, setActiveCategory] = useState("all");
+  const [activeIndex, setActiveIndex] = useState(0);
+  const touchStartX = useRef<number | null>(null);
+  const total = deliverablesData.length;
 
-  const visibleDeliverables = activeCategory === "all"
-    ? deliverablesData
-    : deliverablesData.filter((d) => d.id === activeCategory);
+  const goPrev = () => setActiveIndex((i) => (i - 1 + total) % total);
+  const goNext = () => setActiveIndex((i) => (i + 1) % total);
+
+  const handleTouchStart = (e: React.TouchEvent) => {
+    touchStartX.current = e.touches[0].clientX;
+  };
+
+  const handleTouchEnd = (e: React.TouchEvent) => {
+    if (touchStartX.current === null) return;
+    const dx = e.changedTouches[0].clientX - touchStartX.current;
+    touchStartX.current = null;
+    if (Math.abs(dx) < 40) return;
+    if (dx < 0) goNext();
+    else goPrev();
+  };
+
+  const activeCategory = deliverablesData[activeIndex]?.id ?? "web-apps";
 
   return (
     <section id="skills" className="py-20 sm:py-24 px-4 sm:px-6 lg:px-8 bg-slate-50 relative overflow-hidden">
@@ -173,20 +191,11 @@ export default function SkillsSection() {
 
             {/* Category Filter Pills - Mobile Horizontal Swipe Strip */}
             <div className="flex items-center gap-2 overflow-x-auto pb-2 sm:pb-0 w-full sm:w-auto -mx-4 px-4 sm:mx-0 sm:px-0 no-scrollbar">
-              <button
-                onClick={() => setActiveCategory("all")}
-                className={`px-4 py-2 min-h-[40px] rounded-full text-xs font-mono font-bold uppercase tracking-wider transition-all cursor-pointer whitespace-nowrap active:scale-95 shrink-0 ${
-                  activeCategory === "all"
-                    ? "bg-[#0A2540] text-amber-400 shadow-sm"
-                    : "bg-white text-slate-600 hover:text-[#0A2540] border border-slate-200 hover:border-slate-300"
-                }`}
-              >
-                All Deliverables
-              </button>
-              {deliverablesData.map((d) => (
+              {deliverablesData.map((d, idx) => (
                 <button
                   key={d.id}
-                  onClick={() => setActiveCategory(d.id)}
+                  type="button"
+                  onClick={() => setActiveIndex(idx)}
                   className={`px-4 py-2 min-h-[40px] rounded-full text-xs font-mono font-bold uppercase tracking-wider transition-all cursor-pointer whitespace-nowrap active:scale-95 shrink-0 ${
                     activeCategory === d.id
                       ? "bg-[#0A2540] text-amber-400 shadow-sm"
@@ -200,95 +209,144 @@ export default function SkillsSection() {
           </div>
         </FadeUp>
 
-        {/* Deliverables Grid */}
-        <StaggerContainer className="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-10" staggerDelay={0.1}>
-          {visibleDeliverables.map((pillar) => {
-            const Icon = pillar.icon;
+        {/* Small 4-Dot Page Indicator on Top */}
+        <div className="flex items-center justify-center gap-2 mb-5">
+          {deliverablesData.map((d, idx) => {
+            const isActive = idx === activeIndex;
             return (
-              <StaggerItem
-                key={pillar.id}
-                className="bg-white rounded-2xl sm:rounded-3xl p-4 sm:p-8 lg:p-10 border border-slate-200/90 shadow-sm hover:shadow-lg transition-all duration-300 flex flex-col justify-between group/card hover:-translate-y-1"
-              >
-                <div>
-                  {/* Card Header */}
-                  <div className="flex items-start justify-between pb-3.5 sm:pb-6 mb-3.5 sm:mb-6 border-b border-slate-100">
-                    <div className="flex items-center gap-2.5 sm:gap-4">
-                      <div className="w-9 h-9 sm:w-12 sm:h-12 rounded-xl sm:rounded-2xl bg-[#0A2540] text-amber-400 flex items-center justify-center shrink-0 shadow-sm">
-                        <Icon className="w-4 h-4 sm:w-6 sm:h-6" />
-                      </div>
-                      <div>
-                        <div className="text-[9px] sm:text-[11px] font-mono text-slate-400 uppercase tracking-widest font-semibold">
-                          DELIVERABLE // {pillar.number}
-                        </div>
-                        <h3 className="font-display font-black text-lg sm:text-2xl text-[#0A2540]">
-                          {pillar.title}
-                        </h3>
-                      </div>
-                    </div>
-                  </div>
-
-                  <p className="text-slate-600 text-xs sm:text-sm mb-3 sm:mb-5 leading-relaxed font-sans">
-                    {pillar.tagline}
-                  </p>
-
-                  {/* Business Outcome Banner */}
-                  <div className="p-2.5 sm:p-4 rounded-xl sm:rounded-2xl bg-amber-50/80 border border-amber-200/60 mb-3.5 sm:mb-8">
-                    <div className="text-[9px] sm:text-[10px] font-mono uppercase tracking-wider text-amber-900 font-bold mb-0.5 sm:mb-1">
-                      Business Outcome:
-                    </div>
-                    <div className="text-[11px] sm:text-sm text-slate-800 font-medium leading-relaxed">
-                      {pillar.outcome}
-                    </div>
-                  </div>
-
-                  {/* What's Delivered List */}
-                  <div className="space-y-2.5 sm:space-y-5 mb-4 sm:mb-8">
-                    {pillar.deliverables.map((item, idx) => (
-                      <div key={idx} className="group/item flex items-start gap-2 sm:gap-3">
-                        <div className="w-4 h-4 sm:w-5 sm:h-5 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0 mt-0.5">
-                          <CheckCircle2 className="w-3 h-3 sm:w-3.5 sm:h-3.5 stroke-[2.5]" />
-                        </div>
-                        <div>
-                          <h4 className="font-display font-bold text-xs sm:text-sm text-[#0A2540]">
-                            {item.item}
-                          </h4>
-                          <p className="text-slate-600 text-[11px] sm:text-xs leading-relaxed mt-0.5 hidden xs:block">
-                            {item.details}
-                          </p>
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-
-                  {/* Tech Stack Chips */}
-                  <div className="pt-3 sm:pt-4 border-t border-slate-100">
-                    <div className="text-[9px] sm:text-[10px] font-mono text-slate-400 uppercase tracking-wider mb-1.5 sm:mb-2 font-semibold">
-                      Underlying Technology:
-                    </div>
-                    <div className="flex flex-wrap gap-1 sm:gap-2">
-                      {pillar.techStack.map((tech) => (
-                        <span
-                          key={tech}
-                          className="px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-full bg-slate-100 text-slate-700 text-[10px] sm:text-[11px] font-mono font-medium"
-                        >
-                          {tech}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-                </div>
-
-                <div className="mt-6 sm:mt-8 pt-5 sm:pt-6 border-t border-slate-100 flex items-center justify-between text-xs font-mono text-slate-400">
-                  <span className="flex items-center gap-1.5 text-emerald-600 font-bold">
-                    <CheckCircle2 className="w-4 h-4" />
-                    Available to Commission
-                  </span>
-                  <span>100% IP Handover</span>
-                </div>
-              </StaggerItem>
+              <button
+                key={d.id}
+                type="button"
+                onClick={() => setActiveIndex(idx)}
+                aria-label={`Go to ${d.title}`}
+                className={`h-2 rounded-full transition-all duration-300 cursor-pointer ${
+                  isActive
+                    ? "w-6 bg-[#0A2540]"
+                    : "w-2 bg-slate-300 hover:bg-slate-400"
+                }`}
+              />
             );
           })}
-        </StaggerContainer>
+        </div>
+
+        {/* Blurred & Shadowed Backdrop Highlighting the Active Reading Box */}
+        <div
+          className="relative max-w-3xl mx-auto rounded-3xl p-2 sm:p-4 bg-[#0A2540]/[0.04] backdrop-blur-md shadow-[0_24px_70px_-15px_rgba(10,37,64,0.22)] ring-1 ring-slate-200/70"
+          onTouchStart={handleTouchStart}
+          onTouchEnd={handleTouchEnd}
+        >
+          {/* Prev / Next Loop Controls */}
+          <button
+            type="button"
+            onClick={goPrev}
+            aria-label="Previous service"
+            className="hidden sm:flex absolute -left-5 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-white border border-slate-200 shadow-lg items-center justify-center text-[#0A2540] hover:bg-[#0A2540] hover:text-amber-400 transition-colors cursor-pointer"
+          >
+            <ChevronLeft className="w-5 h-5" />
+          </button>
+          <button
+            type="button"
+            onClick={goNext}
+            aria-label="Next service"
+            className="hidden sm:flex absolute -right-5 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-white border border-slate-200 shadow-lg items-center justify-center text-[#0A2540] hover:bg-[#0A2540] hover:text-amber-400 transition-colors cursor-pointer"
+          >
+            <ChevronRight className="w-5 h-5" />
+          </button>
+
+          {/* Horizontal Sliding Track */}
+          <div className="overflow-hidden rounded-2xl sm:rounded-3xl">
+            <div
+              className="flex transition-transform duration-300 ease-out"
+              style={{ transform: `translateX(-${activeIndex * 100}%)` }}
+            >
+              {deliverablesData.map((pillar) => {
+                const Icon = pillar.icon;
+                return (
+                  <div key={pillar.id} className="w-full shrink-0">
+                    <div className="bg-white/95 backdrop-blur-xl rounded-2xl sm:rounded-3xl p-5 sm:p-8 lg:p-10 border border-slate-200/90 shadow-xl flex flex-col justify-between h-full">
+                      <div>
+                        {/* Card Header */}
+                        <div className="flex items-start justify-between pb-3.5 sm:pb-6 mb-3.5 sm:mb-6 border-b border-slate-100">
+                          <div className="flex items-center gap-2.5 sm:gap-4">
+                            <div className="w-9 h-9 sm:w-12 sm:h-12 rounded-xl sm:rounded-2xl bg-[#0A2540] text-amber-400 flex items-center justify-center shrink-0 shadow-sm">
+                              <Icon className="w-4 h-4 sm:w-6 sm:h-6" />
+                            </div>
+                            <div>
+                              <div className="text-[9px] sm:text-[11px] font-mono text-slate-400 uppercase tracking-widest font-semibold">
+                                DELIVERABLE // {pillar.number}
+                              </div>
+                              <h3 className="font-display font-black text-lg sm:text-2xl text-[#0A2540]">
+                                {pillar.title}
+                              </h3>
+                            </div>
+                          </div>
+                        </div>
+
+                        <p className="text-slate-600 text-xs sm:text-sm mb-3 sm:mb-5 leading-relaxed font-sans">
+                          {pillar.tagline}
+                        </p>
+
+                        {/* Business Outcome Banner */}
+                        <div className="p-2.5 sm:p-4 rounded-xl sm:rounded-2xl bg-amber-50/80 border border-amber-200/60 mb-3.5 sm:mb-8">
+                          <div className="text-[9px] sm:text-[10px] font-mono uppercase tracking-wider text-amber-900 font-bold mb-0.5 sm:mb-1">
+                            Business Outcome:
+                          </div>
+                          <div className="text-[11px] sm:text-sm text-slate-800 font-medium leading-relaxed">
+                            {pillar.outcome}
+                          </div>
+                        </div>
+
+                        {/* What's Delivered List */}
+                        <div className="space-y-2.5 sm:space-y-5 mb-4 sm:mb-8">
+                          {pillar.deliverables.map((item, idx) => (
+                            <div key={idx} className="group/item flex items-start gap-2 sm:gap-3">
+                              <div className="w-4 h-4 sm:w-5 sm:h-5 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0 mt-0.5">
+                                <CheckCircle2 className="w-3 h-3 sm:w-3.5 sm:h-3.5 stroke-[2.5]" />
+                              </div>
+                              <div>
+                                <h4 className="font-display font-bold text-xs sm:text-sm text-[#0A2540]">
+                                  {item.item}
+                                </h4>
+                                <p className="text-slate-600 text-[11px] sm:text-xs leading-relaxed mt-0.5 hidden xs:block">
+                                  {item.details}
+                                </p>
+                              </div>
+                            </div>
+                          ))}
+                        </div>
+
+                        {/* Tech Stack Chips */}
+                        <div className="pt-3 sm:pt-4 border-t border-slate-100">
+                          <div className="text-[9px] sm:text-[10px] font-mono text-slate-400 uppercase tracking-wider mb-1.5 sm:mb-2 font-semibold">
+                            Underlying Technology:
+                          </div>
+                          <div className="flex flex-wrap gap-1 sm:gap-2">
+                            {pillar.techStack.map((tech) => (
+                              <span
+                                key={tech}
+                                className="px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-full bg-slate-100 text-slate-700 text-[10px] sm:text-[11px] font-mono font-medium"
+                              >
+                                {tech}
+                              </span>
+                            ))}
+                          </div>
+                        </div>
+                      </div>
+
+                      <div className="mt-6 sm:mt-8 pt-5 sm:pt-6 border-t border-slate-100 flex items-center justify-between text-xs font-mono text-slate-400">
+                        <span className="flex items-center gap-1.5 text-emerald-600 font-bold">
+                          <CheckCircle2 className="w-4 h-4" />
+                          Available to Commission
+                        </span>
+                        <span>100% IP Handover</span>
+                      </div>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        </div>
 
       </div>
     </section>
