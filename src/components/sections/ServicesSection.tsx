@@ -71,6 +71,41 @@ const engagementModels: EngagementModel[] = [
 export default function ServicesSection() {
   const [selectedAddons, setSelectedAddons] = useState<string[]>([]);
 
+  const [activePillar, setActivePillar] = useState(0);
+
+  const brandTrustPillars = [
+    {
+      step: "01",
+      title: "First-Impression Brand Trust",
+      headline: "Customers decide if they trust your business in 3 seconds.",
+      points: [
+        "Cohesive Brand Identity: Custom color systems, editorial typography & visual authority.",
+        "Verified Social Proof: Case studies, real metrics & live production demos.",
+        "Zero Template Feel: Bespoke layouts that position you above cheap competitors.",
+      ],
+    },
+    {
+      step: "02",
+      title: "Frictionless Conversion Flow",
+      headline: "Turn TikTok, Instagram & search traffic into paying clients.",
+      points: [
+        "F-Pattern Scannability: Visitors grasp your offer & value in seconds.",
+        "Mobile-First Thumb UX: Built for in-app TikTok & Instagram browsers.",
+        "Instant Lead & Order Routing: Automated Telegram & email alerts (<200ms).",
+      ],
+    },
+    {
+      step: "03",
+      title: "Direct Partner Accountability",
+      headline: "You work 1-on-1 with the engineer building your brand.",
+      points: [
+        "100% IP Ownership: Full GitHub repository & zero agency lock-in.",
+        "Transparent Milestones: Live staging previews every step of the sprint.",
+        "On-Time Guarantee: Clear timelines with direct <12h Telegram/Slack access.",
+      ],
+    },
+  ];
+
   const technicalAddons = [
     { id: "3d-webgl", label: "Custom 3D WebGL Shader" },
     { id: "stripe-portal", label: "Stripe Billing & Checkout" },
@@ -84,8 +119,10 @@ export default function ServicesSection() {
     );
   };
 
+  const currentPillar = brandTrustPillars[activePillar];
+
   return (
-    <section id="services" className="py-20 sm:py-28 px-4 sm:px-6 lg:px-8 bg-slate-50 relative overflow-hidden">
+    <section id="services" className="py-18 sm:py-24 px-4 sm:px-6 lg:px-8 bg-slate-50 relative overflow-hidden">
       <div className="absolute inset-0 bg-graph-grid opacity-35 pointer-events-none" />
       <InteractiveNetworkBackground className="opacity-45" />
 
@@ -97,20 +134,72 @@ export default function ServicesSection() {
         
         {/* Header */}
         <FadeUp>
-          <div className="flex flex-col lg:flex-row lg:items-end justify-between mb-12 sm:mb-16 pb-6 border-b border-slate-200/90 gap-6">
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between mb-8 sm:mb-12 pb-6 border-b border-slate-200/90 gap-6">
             <div>
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-100 text-amber-900 text-xs font-mono font-bold uppercase tracking-wider mb-3 sm:mb-4">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-100 text-amber-900 text-xs font-mono font-bold uppercase tracking-wider mb-3">
                 <span className="w-2 h-2 rounded-full bg-amber-500 animate-pulse" />
-                04 // TRANSPARENT SCOPES &amp; PRICING
+                04 // BRANDING, TRUST &amp; SERVICES
               </div>
-              <h2 className="font-display font-black text-3xl xs:text-4xl sm:text-5xl lg:text-6xl text-[#0A2540] tracking-tight leading-[1.08]">
-                Clear Scopes. Predictable Timelines.<br />
-                <span className="text-amber-500">Zero Hidden Costs.</span>
+              <h2 className="font-display font-black text-3xl xs:text-4xl sm:text-5xl text-[#0A2540] tracking-tight leading-[1.08]">
+                Build A Brand Customers Trust.<br />
+                <span className="text-amber-500">Not Just Another Website.</span>
               </h2>
             </div>
             <p className="max-w-md text-slate-600 text-sm sm:text-base leading-relaxed font-sans">
-              Choose the package that fits your business needs. Every engagement includes direct developer access, staging previews, production deployment, and 100% intellectual property handover.
+              People buy from brands they trust. Every engagement combines brand positioning, conversion design, and full-stack engineering with 100% IP ownership.
             </p>
+          </div>
+        </FadeUp>
+
+        {/* Interactive Brand & Trust Pillar Switcher */}
+        <FadeUp delay={0.08}>
+          <div className="bg-[#0A2540] text-white rounded-2xl sm:rounded-3xl p-4 sm:p-7 mb-8 sm:mb-12 border border-slate-800 shadow-xl">
+            <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-4 border-b border-white/10">
+              <div>
+                <span className="text-[10px] font-mono uppercase tracking-widest text-amber-400 font-bold">
+                  Interactive Brand Blueprint • Tap To Explore
+                </span>
+                <h3 className="font-display font-bold text-lg sm:text-xl text-white mt-0.5">
+                  How We Turn Visitors Into Loyal Brand Believers
+                </h3>
+              </div>
+
+              <div className="flex flex-wrap gap-2">
+                {brandTrustPillars.map((pillar, idx) => (
+                  <button
+                    key={pillar.step}
+                    type="button"
+                    onClick={() => setActivePillar(idx)}
+                    className={`px-3.5 py-2 min-h-[40px] rounded-full text-xs font-mono font-bold transition-all cursor-pointer active:scale-95 ${
+                      activePillar === idx
+                        ? "bg-amber-400 text-[#0A2540] shadow-md"
+                        : "bg-white/10 text-slate-300 hover:bg-white/15"
+                    }`}
+                  >
+                    {pillar.step}. {pillar.title}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <div className="pt-4 sm:pt-5 grid grid-cols-1 lg:grid-cols-12 gap-4 items-center">
+              <div className="lg:col-span-5">
+                <div className="text-xs font-mono text-emerald-400 font-bold uppercase tracking-wider mb-1">
+                  Pillar {currentPillar.step}
+                </div>
+                <p className="font-display font-bold text-lg sm:text-2xl text-white leading-snug">
+                  {currentPillar.headline}
+                </p>
+              </div>
+              <ul className="lg:col-span-7 space-y-2">
+                {currentPillar.points.map((pt, i) => (
+                  <li key={i} className="flex items-start gap-2.5 text-xs sm:text-sm text-slate-200">
+                    <Check className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5 stroke-[3]" />
+                    <span>{pt}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
         </FadeUp>
 
@@ -255,6 +344,15 @@ export default function ServicesSection() {
                   </button>
                 );
               })}
+              {selectedAddons.length > 0 && (
+                <a
+                  href="#contact"
+                  className="px-4 py-2 min-h-[42px] rounded-full bg-emerald-500 hover:bg-emerald-400 text-[#07192C] text-xs font-mono font-bold inline-flex items-center gap-1.5 shadow-sm active:scale-95 transition-all"
+                >
+                  <span>Request ({selectedAddons.length})</span>
+                  <ArrowRight className="w-3.5 h-3.5" />
+                </a>
+              )}
             </div>
           </div>
         </FadeUp>

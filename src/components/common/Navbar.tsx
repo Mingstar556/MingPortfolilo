@@ -38,7 +38,7 @@ export default function Navbar() {
   const navLinks: NavItem[] = [
     { id: "case-study", name: "Case Study", href: "/#case-study", icon: ShieldCheck, desc: "Sompheareak Proof", badge: "Client" },
     { id: "calendar", name: "Availability", href: "/#calendar", icon: Calendar, desc: "Live Booking Slots", badge: "1 Open" },
-    { id: "projects", name: "Portfolio", href: "/#projects", icon: Code2, desc: "6 Production Works" },
+    { id: "projects", name: "Portfolio", href: "/#projects", icon: Code2, desc: "7 Production Works" },
     { id: "services", name: "Pricing", href: "/#services", icon: Briefcase, desc: "Scopes & Rates" },
     { id: "about", name: "About", href: "/#about", icon: User, desc: "Why Work With Me" },
     { id: "contact", name: "Hire Me", href: "/#contact", icon: Mail, desc: "Get A Free Quote" },

@@ -68,23 +68,23 @@ export default function ClientCaseStudySection() {
       <div className="absolute inset-0 bg-graph-grid opacity-20 pointer-events-none" />
       <InteractiveNetworkBackground className="opacity-40" />
 
-      {/* Ambient Lighting Accents */}
-      <div className="absolute top-1/4 -left-32 w-96 h-96 bg-amber-500/10 rounded-full blur-3xl pointer-events-none" />
-      <div className="absolute bottom-1/4 -right-32 w-96 h-96 bg-sky-500/10 rounded-full blur-3xl pointer-events-none" />
+      {/* Ambient Lighting Accents (Sompheareak Green) */}
+      <div className="absolute top-1/4 -left-32 w-96 h-96 bg-emerald-500/15 rounded-full blur-3xl pointer-events-none" />
+      <div className="absolute bottom-1/4 -right-32 w-96 h-96 bg-emerald-400/10 rounded-full blur-3xl pointer-events-none" />
 
       <div className="max-w-7xl mx-auto relative z-10">
         
         {/* Standardized Editorial Top Bar */}
         <FadeUp>
-          <div className="flex flex-col lg:flex-row lg:items-end justify-between mb-12 sm:mb-16 pb-6 border-b border-slate-800 gap-6">
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between mb-10 sm:mb-14 pb-6 border-b border-emerald-500/20 gap-6">
             <div className="max-w-2xl">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs font-mono font-bold tracking-wider uppercase mb-3 sm:mb-4">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/35 text-emerald-300 text-xs font-mono font-bold tracking-wider uppercase mb-3 sm:mb-4">
                 <span className="w-2 h-2 rounded-full bg-emerald-400 animate-ping" />
                 01 // VERIFIED CLIENT CASE STUDY
               </div>
               <h2 className="font-display font-black text-3xl sm:text-4xl lg:text-5xl text-white tracking-tight leading-[1.1]">
                 Proven Client Results.<br />
-                <span className="text-amber-400">Sompheareak.com</span>
+                <span className="text-emerald-400">Sompheareak.com</span>
               </h2>
             </div>
 
@@ -93,12 +93,12 @@ export default function ClientCaseStudySection() {
                 href="https://sompheareak.com"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-5 py-2.5 min-h-[44px] rounded-full bg-amber-400 hover:bg-amber-300 text-[#0A2540] text-xs font-mono font-bold tracking-wider transition-all shadow-md active:scale-95"
+                className="inline-flex items-center gap-2 px-5 py-2.5 min-h-[44px] rounded-full bg-emerald-400 hover:bg-emerald-300 text-[#07192C] text-xs font-mono font-bold tracking-wider transition-all shadow-lg shadow-emerald-500/20 active:scale-95"
               >
                 <span>VISIT SOMPHEAREAK.COM</span>
                 <ExternalLink className="w-3.5 h-3.5" />
               </a>
-              <span className="text-xs font-mono text-slate-300 px-3.5 py-2 min-h-[44px] flex items-center rounded-full bg-slate-800/80 border border-slate-700">
+              <span className="text-xs font-mono text-emerald-200 px-3.5 py-2 min-h-[44px] flex items-center rounded-full bg-emerald-950/80 border border-emerald-500/30">
                 E-Commerce Platform
               </span>
             </div>
@@ -112,17 +112,17 @@ export default function ClientCaseStudySection() {
           <FadeLeft className="lg:col-span-7 space-y-6">
             
             {/* Context Box */}
-            <div className="bg-slate-900/90 rounded-2xl sm:rounded-3xl p-6 sm:p-8 border border-slate-800 shadow-xl">
+            <div className="bg-slate-900/90 rounded-2xl sm:rounded-3xl p-6 sm:p-8 border border-emerald-500/20 shadow-xl">
               <div className="flex items-center justify-between mb-4">
-                <span className="text-xs font-mono text-amber-400 font-bold uppercase tracking-wider">
-                  The Client & Business Context
+                <span className="text-xs font-mono text-emerald-400 font-bold uppercase tracking-wider">
+                  The Client &amp; Business Context
                 </span>
                 <span className="text-xs font-mono text-slate-400">
                   Phnom Penh, Cambodia
                 </span>
               </div>
               <h3 className="font-display font-bold text-xl sm:text-2xl text-white mb-3">
-                High-Volume TikTok E-Commerce Selling Custom Charms & Collectibles
+                High-Volume TikTok E-Commerce Selling Custom Charms &amp; Collectibles
               </h3>
               <p className="text-slate-300 text-sm sm:text-base leading-relaxed font-sans mb-6">
                 Sompheareak is a fast-growing Cambodian brand selling custom DIY charm bracelets, Lego sets, and collectible minifigures. Their primary customer traffic arrives from viral TikTok clips and Instagram bio links on mobile phones.
@@ -141,7 +141,7 @@ export default function ClientCaseStudySection() {
                   </li>
                   <li className="flex items-start gap-2">
                     <span className="text-rose-400 font-bold">•</span>
-                    <span><strong>Lost Orders & Communication Delays:</strong> Orders placed while the founder was away from the computer were missed, leading to lost customer trust and delayed fulfillment.</span>
+                    <span><strong>Lost Orders &amp; Communication Delays:</strong> Orders placed while the founder was away from the computer were missed, leading to lost customer trust and delayed fulfillment.</span>
                   </li>
                   <li className="flex items-start gap-2">
                     <span className="text-rose-400 font-bold">•</span>
@@ -151,10 +151,10 @@ export default function ClientCaseStudySection() {
               </div>
 
               {/* How I Solved It (Emerald/Green Card) */}
-              <div className="bg-emerald-950/40 border border-emerald-500/30 rounded-xl p-4 sm:p-5">
+              <div className="bg-emerald-950/50 border border-emerald-500/40 rounded-xl p-4 sm:p-5">
                 <div className="flex items-center gap-2 text-emerald-400 font-mono text-xs font-bold uppercase tracking-wider mb-2">
                   <ShieldCheck className="w-4 h-4 shrink-0" />
-                  How I Solved It & What I Engineered
+                  How I Solved It &amp; What I Engineered
                 </div>
                 <ul className="space-y-2.5 text-xs sm:text-sm text-emerald-100/95 font-sans">
                   <li className="flex items-start gap-2">
@@ -167,7 +167,7 @@ export default function ClientCaseStudySection() {
                   </li>
                   <li className="flex items-start gap-2">
                     <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
-                    <span><strong>Mobile-First Ergonomic Shopping:</strong> Engineered iOS and Android safe-area insets, dynamic viewport height (<code className="text-amber-300">dvh</code>), slide-out cart drawer, and sticky thumb-reachable actions.</span>
+                    <span><strong>Mobile-First Ergonomic Shopping:</strong> Engineered iOS and Android safe-area insets, dynamic viewport height (<code className="text-emerald-300">dvh</code>), slide-out cart drawer, and sticky thumb-reachable actions.</span>
                   </li>
                   <li className="flex items-start gap-2">
                     <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
@@ -180,20 +180,20 @@ export default function ClientCaseStudySection() {
 
             {/* Measurable ROI Metric Badges */}
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
-              <div className="bg-slate-900/80 border border-slate-800 rounded-2xl p-4 text-center">
+              <div className="bg-slate-900/80 border border-emerald-500/25 rounded-2xl p-4 text-center">
                 <div className="font-display font-black text-2xl sm:text-3xl text-emerald-400">0</div>
                 <div className="text-[10px] font-mono text-slate-400 uppercase tracking-wider mt-1">Missed Orders</div>
               </div>
-              <div className="bg-slate-900/80 border border-slate-800 rounded-2xl p-4 text-center">
-                <div className="font-display font-black text-2xl sm:text-3xl text-amber-400">&lt; 200ms</div>
+              <div className="bg-slate-900/80 border border-emerald-500/25 rounded-2xl p-4 text-center">
+                <div className="font-display font-black text-2xl sm:text-3xl text-emerald-300">&lt; 200ms</div>
                 <div className="text-[10px] font-mono text-slate-400 uppercase tracking-wider mt-1">Telegram Alert SLA</div>
               </div>
-              <div className="bg-slate-900/80 border border-slate-800 rounded-2xl p-4 text-center">
-                <div className="font-display font-black text-2xl sm:text-3xl text-sky-400">3x</div>
+              <div className="bg-slate-900/80 border border-emerald-500/25 rounded-2xl p-4 text-center">
+                <div className="font-display font-black text-2xl sm:text-3xl text-emerald-400">3x</div>
                 <div className="text-[10px] font-mono text-slate-400 uppercase tracking-wider mt-1">Faster Checkout</div>
               </div>
-              <div className="bg-slate-900/80 border border-slate-800 rounded-2xl p-4 text-center">
-                <div className="font-display font-black text-2xl sm:text-3xl text-purple-400">100%</div>
+              <div className="bg-slate-900/80 border border-emerald-500/25 rounded-2xl p-4 text-center">
+                <div className="font-display font-black text-2xl sm:text-3xl text-emerald-300">100%</div>
                 <div className="text-[10px] font-mono text-slate-400 uppercase tracking-wider mt-1">Mobile Optimized</div>
               </div>
             </div>
@@ -204,7 +204,7 @@ export default function ClientCaseStudySection() {
           <FadeRight className="lg:col-span-5 space-y-6">
             
             {/* Visual Screenshot Card */}
-            <div className="bg-slate-900 rounded-2xl sm:rounded-3xl border border-slate-800 overflow-hidden shadow-2xl relative group">
+            <div className="bg-slate-900 rounded-2xl sm:rounded-3xl border border-emerald-500/30 overflow-hidden shadow-2xl shadow-emerald-950/50 relative group">
               <div className="relative aspect-[16/10] w-full overflow-hidden">
                 <Image
                   src="/assets/projects/sompheareak.webp"
@@ -215,10 +215,10 @@ export default function ClientCaseStudySection() {
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-transparent to-transparent opacity-80" />
                 <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between text-xs font-mono">
-                  <span className="px-3 py-1 rounded-full bg-slate-950/80 border border-slate-700 text-slate-200 backdrop-blur-sm">
+                  <span className="px-3 py-1 rounded-full bg-slate-950/80 border border-emerald-500/40 text-emerald-100 backdrop-blur-sm">
                     sompheareak.com • Live Production
                   </span>
-                  <span className="px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/40 font-bold">
+                  <span className="px-2.5 py-1 rounded-full bg-emerald-500/25 text-emerald-300 border border-emerald-400/50 font-bold">
                     VERIFIED
                   </span>
                 </div>
@@ -226,10 +226,10 @@ export default function ClientCaseStudySection() {
             </div>
 
             {/* Interactive Live Telegram Notification Simulator */}
-            <div className="bg-slate-900/90 rounded-2xl sm:rounded-3xl p-5 sm:p-6 border border-sky-500/30 shadow-xl relative overflow-hidden">
+            <div className="bg-slate-900/90 rounded-2xl sm:rounded-3xl p-5 sm:p-6 border border-emerald-500/30 shadow-xl relative overflow-hidden">
               <div className="flex items-center justify-between mb-4">
                 <div className="flex items-center gap-2.5">
-                  <div className="w-8 h-8 rounded-full bg-sky-500 flex items-center justify-center text-white">
+                  <div className="w-8 h-8 rounded-full bg-emerald-500 flex items-center justify-center text-[#07192C]">
                     <TelegramIcon className="w-4 h-4 fill-current" />
                   </div>
                   <div>
@@ -246,7 +246,7 @@ export default function ClientCaseStudySection() {
                 <button
                   onClick={handleSimulateOrder}
                   disabled={isSimulating}
-                  className="px-4 py-2 min-h-[44px] rounded-full bg-sky-500 hover:bg-sky-400 text-white text-xs font-mono font-bold tracking-wider active:scale-95 transition-all flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
+                  className="px-4 py-2 min-h-[44px] rounded-full bg-emerald-500 hover:bg-emerald-400 text-[#07192C] text-xs font-mono font-bold tracking-wider active:scale-95 transition-all flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
                 >
                   <Sparkles className="w-3.5 h-3.5" />
                   <span>{isSimulating ? "Dispatching..." : "Simulate Order"}</span>
@@ -258,10 +258,10 @@ export default function ClientCaseStudySection() {
                 {simulatedOrders.map((ord, i) => (
                   <div
                     key={ord.id + i}
-                    className="p-3 rounded-xl bg-slate-950/90 border border-slate-800 text-xs font-mono space-y-1 transition-all animate-in fade-in slide-in-from-top-2 duration-300"
+                    className="p-3 rounded-xl bg-slate-950/90 border border-emerald-500/20 text-xs font-mono space-y-1 transition-all animate-in fade-in slide-in-from-top-2 duration-300"
                   >
                     <div className="flex items-center justify-between">
-                      <span className="font-bold text-amber-400">{ord.id}</span>
+                      <span className="font-bold text-emerald-400">{ord.id}</span>
                       <span className="text-[10px] text-slate-400">{ord.time}</span>
                     </div>
                     <div className="text-slate-300 truncate">
@@ -269,7 +269,7 @@ export default function ClientCaseStudySection() {
                     </div>
                     <div className="flex items-center justify-between pt-1 border-t border-slate-800/80 text-[11px]">
                       <span className="text-emerald-400 font-semibold">{ord.total} • Paid via KHQR</span>
-                      <span className="text-sky-400">{ord.status}</span>
+                      <span className="text-emerald-300">{ord.status}</span>
                     </div>
                   </div>
                 ))}
@@ -282,13 +282,13 @@ export default function ClientCaseStudySection() {
             </div>
 
             {/* Direct CTA */}
-            <div className="p-4 rounded-2xl bg-amber-400/10 border border-amber-400/30 flex items-center justify-between gap-4">
-              <div className="text-xs font-sans text-amber-200">
-                Want a custom e-commerce or Telegram alert pipeline like this for your business?
+            <div className="p-4 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-between gap-4">
+              <div className="text-xs font-sans text-emerald-100">
+                Want a custom e-commerce brand &amp; Telegram alert pipeline like this?
               </div>
               <a
                 href="#contact"
-                className="shrink-0 px-4 py-2 rounded-full bg-amber-400 hover:bg-amber-300 text-[#0A2540] text-xs font-bold font-mono tracking-wider active:scale-95 transition-all"
+                className="shrink-0 px-4 py-2 rounded-full bg-emerald-400 hover:bg-emerald-300 text-[#07192C] text-xs font-bold font-mono tracking-wider active:scale-95 transition-all"
               >
                 Let&apos;s Build It
               </a>
