@@ -361,78 +361,51 @@ export default function ProjectsSection() {
           </div>
         </div>
 
-        {/* Work & Craft Layout: Sticky Side Bullet Bar (Desktop) + Rectangular Cards */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
-          {/* Desktop Sticky Side Bullet-Point Bar */}
-          <aside className="hidden lg:block lg:col-span-3 sticky top-24 z-20">
-            <div className="bg-slate-50 border-2 border-slate-200 rounded-md p-4 shadow-sm">
-              <div className="flex items-center justify-between pb-3 mb-3 border-b border-slate-200">
-                <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#0A2540]">
-                  Craft Index
-                </span>
-                <span className="text-[11px] font-mono font-bold text-amber-600">
-                  {String(activeIndex + 1).padStart(2, "0")} / {String(filteredProjects.length).padStart(2, "0")}
-                </span>
-              </div>
+        {/* Work & Craft Layout: Sticky Bullet-Point Bar + Rectangular Cards */}
+        <div className="flex gap-3 sm:gap-6 items-start">
+          {/* Sticky Bullet-Point Bar (All Viewports, No Text) */}
+          <aside className="sticky top-24 z-20 shrink-0 py-2">
+            <div className="relative flex flex-col items-center gap-4 px-1.5 py-2">
+              {/* Vertical Rail Track */}
+              <div className="absolute left-1/2 -translate-x-1/2 top-3 bottom-3 w-[2px] bg-slate-200" />
+              {/* Moving Active Fill */}
+              <div
+                className="absolute left-1/2 -translate-x-1/2 top-3 w-[2px] bg-gradient-to-b from-emerald-500 to-amber-500 transition-all duration-300"
+                style={{
+                  height: `calc(${progressPercent}% - 12px)`,
+                }}
+              />
 
-              <div className="relative pl-5 space-y-1.5">
-                {/* Vertical Rail Track */}
-                <div className="absolute left-[7px] top-2 bottom-2 w-[2px] bg-slate-200" />
-                {/* Moving Active Fill */}
-                <div
-                  className="absolute left-[7px] top-2 w-[2px] bg-gradient-to-b from-emerald-500 to-amber-500 transition-all duration-300"
-                  style={{
-                    height: `calc(${progressPercent}% - 8px)`,
-                  }}
-                />
-
-                {filteredProjects.map((proj, idx) => {
-                  const isCurrent = idx === activeIndex;
-                  const isSompheareak = proj.id === "sompheareak";
-                  return (
-                    <button
-                      key={proj.id}
-                      type="button"
-                      onClick={() => jumpToProject(idx)}
-                      className={`w-full text-left relative flex items-center justify-between gap-2 px-2.5 py-2 rounded-sm transition-all cursor-pointer ${
+              {filteredProjects.map((proj, idx) => {
+                const isCurrent = idx === activeIndex;
+                const isSompheareak = proj.id === "sompheareak";
+                return (
+                  <button
+                    key={proj.id}
+                    type="button"
+                    onClick={() => jumpToProject(idx)}
+                    aria-label={`Jump to ${proj.shortTitle}`}
+                    className="relative z-10 p-1 cursor-pointer focus:outline-none"
+                  >
+                    <span
+                      className={`block w-3 h-3 rounded-full border-2 transition-all duration-300 ${
                         isCurrent
                           ? isSompheareak
-                            ? "bg-emerald-600 text-white shadow-sm"
-                            : "bg-[#0A2540] text-white shadow-sm"
-                          : "text-slate-600 hover:bg-slate-200/70 hover:text-[#0A2540]"
+                            ? "bg-emerald-400 border-emerald-700 scale-125"
+                            : "bg-amber-400 border-[#0A2540] scale-125"
+                          : idx < activeIndex
+                          ? "bg-emerald-500 border-emerald-600"
+                          : "bg-white border-slate-300 hover:border-slate-500"
                       }`}
-                    >
-                      {/* Bullet Point Dot */}
-                      <span
-                        className={`absolute -left-[18px] w-3 h-3 rounded-full border-2 transition-all duration-300 ${
-                          isCurrent
-                            ? isSompheareak
-                              ? "bg-emerald-400 border-emerald-700 scale-125"
-                              : "bg-amber-400 border-[#0A2540] scale-125"
-                            : idx < activeIndex
-                            ? "bg-emerald-500 border-emerald-600"
-                            : "bg-white border-slate-300"
-                        }`}
-                      />
-                      <span className="text-xs font-display font-bold truncate">
-                        {proj.number}. {proj.shortTitle}
-                      </span>
-                      <span
-                        className={`text-[9px] font-mono uppercase shrink-0 ${
-                          isCurrent ? "text-amber-300" : "text-slate-400"
-                        }`}
-                      >
-                        {proj.category.split(" ")[0]}
-                      </span>
-                    </button>
-                  );
-                })}
-              </div>
+                    />
+                  </button>
+                );
+              })}
             </div>
           </aside>
 
           {/* Rectangular Work & Craft Cards */}
-          <div className="lg:col-span-9 space-y-4 sm:space-y-5">
+          <div className="flex-1 min-w-0 space-y-4 sm:space-y-5">
             {filteredProjects.map((proj, idx) => {
               const isEven = idx % 2 === 0;
               const isSompheareak = proj.id === "sompheareak";
