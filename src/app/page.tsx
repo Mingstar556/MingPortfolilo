@@ -23,7 +23,7 @@ export default function Home() {
       <ScrollProgressBar />
       <Preloader />
       <Navbar />
-      <main className="relative flex min-h-screen flex-col overflow-hidden pb-16 md:pb-0">
+      <main className="relative flex min-h-screen flex-col overflow-x-clip pb-16 md:pb-0">
         <HeroSection />
         <ScrollVelocityMarquee />
         <ClientCaseStudySection />

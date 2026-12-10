@@ -194,7 +194,9 @@ const accentGlowMap: Record<RealProject["accent"], string> = {
 export default function ProjectsSection() {
   const [activeFilter, setActiveFilter] = useState<ProjectFilter>("all");
   const [activeIndex, setActiveIndex] = useState(0);
+  const [scrollProgress, setScrollProgress] = useState(0);
   const cardRefs = useRef<(HTMLDivElement | null)[]>([]);
+  const listRef = useRef<HTMLDivElement | null>(null);
 
   const filteredProjects = useMemo(() => {
     if (activeFilter === "all") return realProjects;
@@ -203,32 +205,50 @@ export default function ProjectsSection() {
 
   useEffect(() => {
     setActiveIndex(0);
+    setScrollProgress(0);
   }, [activeFilter]);
 
-  // Track which project card is currently in view for the mobile TOC bullet bar
+  // Track active card and continuous scroll progress through the craft section
   useEffect(() => {
     const updateActiveCard = () => {
-      const viewportCenter = window.innerHeight * 0.42;
+      const anchorY = window.innerHeight * 0.42;
+      let matchedIdx = -1;
       let closestIdx = 0;
       let closestDistance = Infinity;
 
       cardRefs.current.slice(0, filteredProjects.length).forEach((el, idx) => {
         if (!el) return;
         const rect = el.getBoundingClientRect();
+        if (rect.top <= anchorY && rect.bottom >= anchorY) {
+          matchedIdx = idx;
+        }
         const cardCenter = rect.top + rect.height / 2;
-        const dist = Math.abs(cardCenter - viewportCenter);
+        const dist = Math.abs(cardCenter - anchorY);
         if (dist < closestDistance) {
           closestDistance = dist;
           closestIdx = idx;
         }
       });
 
-      setActiveIndex(closestIdx);
+      setActiveIndex(matchedIdx !== -1 ? matchedIdx : closestIdx);
+
+      const listEl = listRef.current;
+      if (listEl) {
+        const rect = listEl.getBoundingClientRect();
+        const totalTravel = Math.max(rect.height - window.innerHeight * 0.5, 1);
+        const traveled = anchorY - rect.top;
+        const pct = Math.min(100, Math.max(0, (traveled / totalTravel) * 100));
+        setScrollProgress(pct);
+      }
     };
 
     window.addEventListener("scroll", updateActiveCard, { passive: true });
+    window.addEventListener("resize", updateActiveCard, { passive: true });
     updateActiveCard();
-    return () => window.removeEventListener("scroll", updateActiveCard);
+    return () => {
+      window.removeEventListener("scroll", updateActiveCard);
+      window.removeEventListener("resize", updateActiveCard);
+    };
   }, [filteredProjects.length]);
 
   const jumpToProject = (idx: number) => {
@@ -238,10 +258,7 @@ export default function ProjectsSection() {
     setActiveIndex(idx);
   };
 
-  const progressPercent =
-    filteredProjects.length > 1
-      ? (activeIndex / (filteredProjects.length - 1)) * 100
-      : 100;
+  const progressPercent = scrollProgress;
 
   const activeProject = filteredProjects[activeIndex] || filteredProjects[0];
 
@@ -364,15 +381,15 @@ export default function ProjectsSection() {
         {/* Work & Craft Layout: Sticky Bullet-Point Bar + Rectangular Cards */}
         <div className="flex gap-3 sm:gap-6 items-start">
           {/* Sticky Bullet-Point Bar (All Viewports, No Text) */}
-          <aside className="sticky top-24 z-20 shrink-0 py-2">
-            <div className="relative flex flex-col items-center gap-4 px-1.5 py-2">
+          <aside className="sticky top-24 z-20 shrink-0 h-[calc(100vh-7.5rem)] py-2">
+            <div className="relative h-full flex flex-col items-center justify-between px-1.5 py-2">
               {/* Vertical Rail Track */}
               <div className="absolute left-1/2 -translate-x-1/2 top-3 bottom-3 w-[2px] bg-slate-200" />
               {/* Moving Active Fill */}
               <div
-                className="absolute left-1/2 -translate-x-1/2 top-3 w-[2px] bg-gradient-to-b from-emerald-500 to-amber-500 transition-all duration-300"
+                className="absolute left-1/2 -translate-x-1/2 top-3 w-[2px] bg-gradient-to-b from-emerald-500 to-amber-500 transition-[height] duration-150 ease-out"
                 style={{
-                  height: `calc(${progressPercent}% - 12px)`,
+                  height: `calc((100% - 24px) * ${progressPercent / 100})`,
                 }}
               />
 
@@ -405,7 +422,7 @@ export default function ProjectsSection() {
           </aside>
 
           {/* Rectangular Work & Craft Cards */}
-          <div className="flex-1 min-w-0 space-y-4 sm:space-y-5">
+          <div ref={listRef} className="flex-1 min-w-0 space-y-4 sm:space-y-5">
             {filteredProjects.map((proj, idx) => {
               const isEven = idx % 2 === 0;
               const isSompheareak = proj.id === "sompheareak";
