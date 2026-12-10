@@ -6,6 +6,7 @@ import Navbar from "@/components/common/Navbar";
 import ScrollProgressBar from "@/components/common/ScrollProgressBar";
 import ScrollVelocityMarquee from "@/components/common/ScrollVelocityMarquee";
 import HeroSection from "@/components/hero/HeroSection";
+import IntroVideoSection from "@/components/sections/IntroVideoSection";
 import ClientCaseStudySection from "@/components/sections/ClientCaseStudySection";
 import TransformationReliefSection from "@/components/sections/TransformationReliefSection";
 import AvailabilityCalendarSection from "@/components/sections/AvailabilityCalendarSection";
@@ -25,6 +26,7 @@ export default function Home() {
       <Navbar />
       <main className="relative flex min-h-screen flex-col overflow-hidden pb-16 md:pb-0">
         <HeroSection />
+        <IntroVideoSection />
         <ScrollVelocityMarquee />
         <ClientCaseStudySection />
         <TransformationReliefSection />

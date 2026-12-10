@@ -40,3 +40,20 @@ export function TiktokIcon({ className = "w-4 h-4" }: { className?: string }) {
     </svg>
   );
 }
+
+export function StarLogoIcon({ className = "w-6 h-6" }: { className?: string }) {
+  return (
+    <svg
+      className={className}
+      viewBox="0 0 64 64"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      aria-hidden="true"
+    >
+      <path
+        d="M32 4C34.2 19.6 44.4 29.8 60 32C44.4 34.2 34.2 44.4 32 60C29.8 44.4 19.6 34.2 4 32C19.6 29.8 29.8 19.6 32 4Z"
+        fill="currentColor"
+      />
+    </svg>
+  );
+}

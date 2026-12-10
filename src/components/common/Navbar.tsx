@@ -15,7 +15,7 @@ import {
   ShieldCheck,
   Calendar
 } from "lucide-react";
-import { TelegramIcon, TiktokIcon, GithubIcon } from "@/components/common/BrandIcons";
+import { TelegramIcon, TiktokIcon, GithubIcon, StarLogoIcon } from "@/components/common/BrandIcons";
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
@@ -48,7 +48,7 @@ export default function Navbar() {
     const handleScroll = () => {
       setScrolled(window.scrollY > 40);
 
-      const sections = ["hero", "case-study", "transformation", "comparison", "calendar", "projects", "services", "about", "skills", "contact"];
+      const sections = ["hero", "intro-video", "case-study", "transformation", "comparison", "calendar", "projects", "services", "about", "skills", "contact"];
       const scrollPos = window.scrollY + 200;
 
       for (const section of sections) {
@@ -58,6 +58,12 @@ export default function Navbar() {
           const height = el.offsetHeight;
           if (scrollPos >= top && scrollPos < top + height) {
             setActiveSection(section);
+            const targetHash = `#${section}`;
+            if (window.location.hash !== targetHash && window.scrollY > 80) {
+              window.history.replaceState(null, "", targetHash);
+            } else if (window.scrollY <= 80 && window.location.hash) {
+              window.history.replaceState(null, "", window.location.pathname);
+            }
             break;
           }
         }
@@ -116,21 +122,13 @@ export default function Navbar() {
                 : "0 6px 20px -2px rgba(10,37,64,0.04), inset 0 1px 1px 0 rgba(255,255,255,0.5)",
             }}
           >
-            {/* Liquid Logo Button */}
+            {/* Star Logo Button */}
             <Link
               href="/"
               className="group flex items-center gap-2.5 sm:gap-3 cursor-pointer select-none"
             >
-              <div
-                className="relative w-9 h-9 sm:w-10 sm:h-10 flex items-center justify-center text-amber-400 font-mono font-bold text-xs sm:text-sm tracking-wider shadow-md bg-[#0A2540] group-hover:bg-[#07192C] transition-all duration-500 transform group-hover:scale-105 active:scale-95 shrink-0"
-                style={{
-                  borderRadius: "44% 56% 62% 38% / 48% 40% 60% 52%",
-                  animation: "liquidBlob 6s ease-in-out infinite alternate",
-                }}
-              >
-                {/* Gloss reflection */}
-                <span className="absolute top-1 left-2 w-3 h-2 rounded-full bg-white/30 blur-[0.5px] rotate-[-20deg]" />
-                MS
+              <div className="relative w-9 h-9 sm:w-10 sm:h-10 rounded-xl flex items-center justify-center text-amber-400 shadow-md bg-[#0A2540] border border-amber-400/30 group-hover:bg-[#07192C] transition-all duration-300 transform group-hover:scale-105 active:scale-95 shrink-0">
+                <StarLogoIcon className="w-5 h-5 sm:w-6 sm:h-6 text-amber-400 group-hover:rotate-12 transition-transform duration-300" />
               </div>
               <div className="flex flex-col">
                 <span className="font-display font-bold text-xs sm:text-sm text-[#0A2540] tracking-tight group-hover:text-amber-600 transition-colors">

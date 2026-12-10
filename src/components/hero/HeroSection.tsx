@@ -145,29 +145,30 @@ export default function HeroSection() {
             <span className="text-emerald-700 font-semibold">1 SLOT OPEN FOR DEC</span>
           </a>
 
-          {/* Main Giant Headline: Commercial & Client-Focused */}
+          {/* Main Giant Headline: Role + Highlighted Name */}
           <div className="relative mb-3 sm:mb-5">
-            <h1 className="font-display font-black text-4xl xs:text-5xl sm:text-6xl md:text-7xl lg:text-[6.8rem] leading-[0.92] sm:leading-[0.9] tracking-[-0.035em] text-[#0A2540] select-none uppercase">
-              HIGH-CONVERTING<br />
-              <span className="text-amber-500">WEBSITES</span>
+            <h1 className="font-display font-black text-3xl xs:text-4xl sm:text-5xl md:text-6xl lg:text-[4.6rem] leading-[0.95] tracking-[-0.03em] text-[#0A2540] select-none uppercase">
+              FREELANCE WEB<br />
+              DEVELOPER{" "}
+              <span className="text-amber-500 inline-block">MING STAR</span>
             </h1>
           </div>
 
-          {/* Sub-badge: MING STAR in solid Navy Bar */}
+          {/* Sub-badge: Trust & Long-Term Partnership */}
           <div className="w-full max-w-xs sm:max-w-sm mb-4 sm:mb-6">
             <div className="bg-[#0A2540] py-2.5 sm:py-3 px-5 sm:px-7 rounded-lg shadow-md flex items-center justify-between transform hover:scale-[1.01] transition-transform duration-200">
-              <span className="font-mono text-xs sm:text-sm font-bold tracking-[0.2em] sm:tracking-[0.25em] text-white uppercase">
-                MING STAR
+              <span className="font-mono text-xs sm:text-sm font-bold tracking-[0.18em] sm:tracking-[0.22em] text-white uppercase">
+                TRUST &amp; BRANDS
               </span>
               <span className="text-[10px] sm:text-xs font-mono text-amber-400 font-semibold">
-                BUILD &bull; LAUNCH &bull; SCALE
+                BUILD &bull; LAUNCH &bull; SUPPORT
               </span>
             </div>
           </div>
 
-          {/* Direct Value-Proposition Copy: Focused on Client ROI & Results */}
+          {/* Direct Value-Proposition Copy: Focused on Business Owners & Hiring */}
           <p className="max-w-lg text-slate-600 text-sm sm:text-base lg:text-lg leading-relaxed mb-6 sm:mb-8 font-sans">
-            I help business owners, e-commerce brands, and startup founders turn mobile visitors from TikTok &amp; social media into paying customers with lightning-fast web apps, zero-friction checkouts, and 60 FPS mobile design.
+            I partner with business owners and hiring teams to build fast, trustworthy brand websites and e-commerce systems—staying accountable from launch through real-world growth, never disappearing after handoff.
           </p>
 
           {/* High-Converting Action CTAs */}

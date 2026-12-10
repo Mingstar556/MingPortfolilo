@@ -361,206 +361,328 @@ export default function ProjectsSection() {
           </div>
         </div>
 
-        {/* Compact, F-Pattern Scannable Project Cards */}
-        <div className="space-y-4 sm:space-y-6">
-          {filteredProjects.map((proj, idx) => {
-            const isEven = idx % 2 === 0;
-            const isSompheareak = proj.id === "sompheareak";
+        {/* Work & Craft Layout: Sticky Side Bullet Bar (Desktop) + Rectangular Cards */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
+          {/* Desktop Sticky Side Bullet-Point Bar */}
+          <aside className="hidden lg:block lg:col-span-3 sticky top-24 z-20">
+            <div className="bg-slate-50 border-2 border-slate-200 rounded-md p-4 shadow-sm">
+              <div className="flex items-center justify-between pb-3 mb-3 border-b border-slate-200">
+                <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#0A2540]">
+                  Craft Index
+                </span>
+                <span className="text-[11px] font-mono font-bold text-amber-600">
+                  {String(activeIndex + 1).padStart(2, "0")} / {String(filteredProjects.length).padStart(2, "0")}
+                </span>
+              </div>
 
-            return (
-              <div
-                key={proj.id}
-                ref={(el) => {
-                  cardRefs.current[idx] = el;
-                }}
-              >
-                <ScrollScale
-                  delay={Math.min(idx * 0.06, 0.25)}
-                  className={`rounded-2xl sm:rounded-3xl p-3.5 sm:p-6 lg:p-7 border shadow-sm hover:shadow-lg transition-all duration-300 relative group overflow-hidden ${
-                    isSompheareak
-                      ? "bg-emerald-50/40 border-emerald-300/80 hover:border-emerald-500"
-                      : "bg-slate-50/90 border-slate-200/90 hover:border-amber-400/60"
-                  }`}
+              <div className="relative pl-5 space-y-1.5">
+                {/* Vertical Rail Track */}
+                <div className="absolute left-[7px] top-2 bottom-2 w-[2px] bg-slate-200" />
+                {/* Moving Active Fill */}
+                <div
+                  className="absolute left-[7px] top-2 w-[2px] bg-gradient-to-b from-emerald-500 to-amber-500 transition-all duration-300"
+                  style={{
+                    height: `calc(${progressPercent}% - 8px)`,
+                  }}
+                />
+
+                {filteredProjects.map((proj, idx) => {
+                  const isCurrent = idx === activeIndex;
+                  const isSompheareak = proj.id === "sompheareak";
+                  return (
+                    <button
+                      key={proj.id}
+                      type="button"
+                      onClick={() => jumpToProject(idx)}
+                      className={`w-full text-left relative flex items-center justify-between gap-2 px-2.5 py-2 rounded-sm transition-all cursor-pointer ${
+                        isCurrent
+                          ? isSompheareak
+                            ? "bg-emerald-600 text-white shadow-sm"
+                            : "bg-[#0A2540] text-white shadow-sm"
+                          : "text-slate-600 hover:bg-slate-200/70 hover:text-[#0A2540]"
+                      }`}
+                    >
+                      {/* Bullet Point Dot */}
+                      <span
+                        className={`absolute -left-[18px] w-3 h-3 rounded-full border-2 transition-all duration-300 ${
+                          isCurrent
+                            ? isSompheareak
+                              ? "bg-emerald-400 border-emerald-700 scale-125"
+                              : "bg-amber-400 border-[#0A2540] scale-125"
+                            : idx < activeIndex
+                            ? "bg-emerald-500 border-emerald-600"
+                            : "bg-white border-slate-300"
+                        }`}
+                      />
+                      <span className="text-xs font-display font-bold truncate">
+                        {proj.number}. {proj.shortTitle}
+                      </span>
+                      <span
+                        className={`text-[9px] font-mono uppercase shrink-0 ${
+                          isCurrent ? "text-amber-300" : "text-slate-400"
+                        }`}
+                      >
+                        {proj.category.split(" ")[0]}
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+          </aside>
+
+          {/* Rectangular Work & Craft Cards */}
+          <div className="lg:col-span-9 space-y-4 sm:space-y-5">
+            {filteredProjects.map((proj, idx) => {
+              const isEven = idx % 2 === 0;
+              const isSompheareak = proj.id === "sompheareak";
+
+              return (
+                <div
+                  key={proj.id}
+                  ref={(el) => {
+                    cardRefs.current[idx] = el;
+                  }}
                 >
-                  <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6 lg:gap-8 items-center">
-                    {/* Browser Mockup Window */}
-                    <div
-                      className={`lg:col-span-5 w-full ${
-                        isEven ? "order-1 lg:order-2" : "order-1 lg:order-1"
-                      }`}
-                    >
-                      <div className="relative">
-                        <div
-                          className={`absolute -inset-2 rounded-2xl blur-xl opacity-30 group-hover:opacity-65 transition-opacity duration-500 pointer-events-none -z-10 ${accentGlowMap[proj.accent]}`}
-                        />
+                  <ScrollScale
+                    delay={Math.min(idx * 0.05, 0.2)}
+                    className={`rounded-md p-4 sm:p-6 border-2 shadow-sm hover:shadow-md transition-all duration-300 relative group overflow-hidden ${
+                      isSompheareak
+                        ? "bg-emerald-50/45 border-emerald-400 hover:border-emerald-600"
+                        : "bg-slate-50/90 border-slate-200 hover:border-[#0A2540]"
+                    }`}
+                  >
+                    <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6 items-center">
+                      {/* Browser Mockup Window (Rectangle) */}
+                      <div
+                        className={`lg:col-span-5 w-full ${
+                          isEven ? "order-1 lg:order-2" : "order-1 lg:order-1"
+                        }`}
+                      >
+                        <div className="relative">
+                          <div
+                            className={`absolute -inset-2 rounded-md blur-xl opacity-25 group-hover:opacity-60 transition-opacity duration-500 pointer-events-none -z-10 ${accentGlowMap[proj.accent]}`}
+                          />
 
-                        <a
-                          href={proj.liveUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className={`group/browser block relative rounded-xl overflow-hidden bg-slate-900 border shadow-lg transition-all duration-300 group-hover/browser:scale-[1.015] ${
-                            isSompheareak ? "border-emerald-600/60" : "border-slate-700/80"
-                          }`}
-                          aria-label={`Open live website: ${proj.title}`}
-                        >
-                          {/* Compact macOS Browser Bar */}
-                          <div className="bg-[#0B1E32] border-b border-white/10 px-2.5 sm:px-3.5 py-1.5 flex items-center justify-between gap-2 select-none">
-                            <div className="flex items-center gap-1 shrink-0">
-                              <span className="w-2 h-2 rounded-full bg-[#FF5F56]" />
-                              <span className="w-2 h-2 rounded-full bg-[#FFBD2E]" />
-                              <span className="w-2 h-2 rounded-full bg-[#27C93F]" />
-                            </div>
-
-                            <div className="flex-1 max-w-[180px] sm:max-w-xs mx-auto bg-slate-950/80 rounded-full px-2.5 py-0.5 flex items-center justify-center gap-1.5 text-[9px] sm:text-[10px] font-mono text-slate-300 border border-white/5">
-                              <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 shrink-0" />
-                              <span className="truncate text-slate-200">{proj.displayUrl}</span>
-                            </div>
-
-                            <div
-                              className={`flex items-center gap-1 text-[9px] font-mono font-bold uppercase tracking-wider shrink-0 ${
-                                isSompheareak ? "text-emerald-400" : "text-amber-400"
-                              }`}
-                            >
-                              <span className="relative flex h-1.5 w-1.5">
-                                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
-                                <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-emerald-400" />
-                              </span>
-                              <ArrowUpRight className="w-3 h-3" />
-                            </div>
-                          </div>
-
-                          {/* Tighter 16:9 Screenshot Viewport */}
-                          <div className="relative aspect-[16/9] w-full overflow-hidden bg-slate-950">
-                            <Image
-                              src={proj.imageSrc}
-                              alt={`${proj.title} homepage preview`}
-                              fill
-                              sizes="(max-width: 1024px) 100vw, 42vw"
-                              className="object-cover object-top transition-transform duration-500 ease-out group-hover/browser:scale-105"
-                            />
-                            <div className="absolute inset-0 bg-gradient-to-t from-slate-950/60 via-transparent to-transparent opacity-0 group-hover/browser:opacity-100 transition-opacity duration-300 flex items-end justify-center p-3">
-                              <span
-                                className={`px-3 py-1 rounded-full font-mono text-[11px] font-bold shadow-lg flex items-center gap-1.5 ${
-                                  isSompheareak
-                                    ? "bg-emerald-400 text-[#07192C]"
-                                    : "bg-amber-400 text-[#0A2540]"
-                                }`}
-                              >
-                                <span>Open Live Site</span>
-                                <ExternalLink className="w-3 h-3" />
-                              </span>
-                            </div>
-                          </div>
-                        </a>
-                      </div>
-                    </div>
-
-                    {/* F-Pattern Scannable Details */}
-                    <div
-                      className={`lg:col-span-7 flex flex-col justify-between text-left ${
-                        isEven ? "order-2 lg:order-1" : "order-2 lg:order-2"
-                      }`}
-                    >
-                      {/* F-Row 1: Number + Title + Status Badge */}
-                      <div className="flex flex-wrap items-center gap-2 mb-1.5">
-                        <span
-                          className={`font-mono text-base sm:text-xl font-black ${
-                            isSompheareak ? "text-emerald-600" : "text-[#0A2540] group-hover:text-amber-600"
-                          } transition-colors`}
-                        >
-                          {proj.number}
-                        </span>
-                        <h3
-                          className={`font-display font-black text-lg sm:text-2xl text-[#0A2540] leading-tight transition-colors ${
-                            isSompheareak ? "group-hover:text-emerald-700" : "group-hover:text-amber-600"
-                          }`}
-                        >
-                          {proj.title}
-                        </h3>
-                        <span
-                          className={`text-[10px] font-mono font-bold px-2 py-0.5 rounded-full border ${
-                            isSompheareak
-                              ? "bg-emerald-100 text-emerald-800 border-emerald-300"
-                              : "bg-emerald-50 text-emerald-700 border-emerald-200"
-                          }`}
-                        >
-                          {proj.badge}
-                        </span>
-                      </div>
-
-                      {/* F-Row 2: Punchy 1-line Value Hook */}
-                      <p className="text-slate-700 text-xs sm:text-sm font-medium mb-3 leading-snug">
-                        {proj.tagline}
-                      </p>
-
-                      {/* F-Stem: Left-aligned bold-lead-in bullets (fast scanning) */}
-                      <ul className="space-y-1.5 mb-3.5 pl-0.5">
-                        {proj.highlights.map((h, i) => (
-                          <li key={i} className="flex items-start gap-2 text-xs sm:text-sm text-slate-600">
-                            <CheckCircle2
-                              className={`w-3.5 h-3.5 mt-0.5 shrink-0 ${
-                                isSompheareak ? "text-emerald-600" : "text-emerald-500"
-                              }`}
-                            />
-                            <span>
-                              <strong className="text-[#0A2540] font-semibold">{h.label}</strong> {h.detail}
-                            </span>
-                          </li>
-                        ))}
-                      </ul>
-
-                      {/* Bottom Row: Compact Tech + Action Buttons */}
-                      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 pt-2.5 border-t border-slate-200/70">
-                        <div className="flex flex-wrap gap-1.5">
-                          {proj.tech.map((t) => (
-                            <span
-                              key={t}
-                              className="px-2 py-0.5 rounded-full bg-white border border-slate-200 text-[10px] font-mono font-semibold text-slate-600"
-                            >
-                              {t}
-                            </span>
-                          ))}
-                        </div>
-
-                        <div className="flex items-center gap-2 shrink-0">
                           <a
                             href={proj.liveUrl}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className={`flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 px-4 py-2 min-h-[38px] rounded-full text-[11px] font-bold font-mono tracking-wider shadow-sm active:scale-95 transition-all cursor-pointer ${
-                              isSompheareak
-                                ? "bg-emerald-600 hover:bg-emerald-500 text-white"
-                                : "bg-[#0A2540] hover:bg-[#07192C] text-white"
+                            className={`group/browser block relative rounded-sm overflow-hidden bg-slate-900 border shadow-md transition-all duration-300 group-hover/browser:scale-[1.01] ${
+                              isSompheareak ? "border-emerald-600/70" : "border-slate-700/80"
+                            }`}
+                            aria-label={`Open live website: ${proj.title}`}
+                          >
+                            {/* Compact Browser Bar */}
+                            <div className="bg-[#0B1E32] border-b border-white/10 px-2.5 py-1.5 flex items-center justify-between gap-2 select-none">
+                              <div className="flex items-center gap-1 shrink-0">
+                                <span className="w-2 h-2 rounded-full bg-[#FF5F56]" />
+                                <span className="w-2 h-2 rounded-full bg-[#FFBD2E]" />
+                                <span className="w-2 h-2 rounded-full bg-[#27C93F]" />
+                              </div>
+
+                              <div className="flex-1 max-w-[180px] sm:max-w-xs mx-auto bg-slate-950/80 rounded-sm px-2 py-0.5 flex items-center justify-center gap-1.5 text-[9px] sm:text-[10px] font-mono text-slate-300 border border-white/5">
+                                <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 shrink-0" />
+                                <span className="truncate text-slate-200">{proj.displayUrl}</span>
+                              </div>
+
+                              <div
+                                className={`flex items-center gap-1 text-[9px] font-mono font-bold uppercase tracking-wider shrink-0 ${
+                                  isSompheareak ? "text-emerald-400" : "text-amber-400"
+                                }`}
+                              >
+                                <ArrowUpRight className="w-3 h-3" />
+                              </div>
+                            </div>
+
+                            {/* Tighter 16:9 Screenshot Viewport */}
+                            <div className="relative aspect-[16/9] w-full overflow-hidden bg-slate-950">
+                              <Image
+                                src={proj.imageSrc}
+                                alt={`${proj.title} homepage preview`}
+                                fill
+                                sizes="(max-width: 1024px) 100vw, 40vw"
+                                className="object-cover object-top transition-transform duration-500 ease-out group-hover/browser:scale-105"
+                              />
+                            </div>
+                          </a>
+                        </div>
+                      </div>
+
+                      {/* F-Pattern Scannable Details */}
+                      <div
+                        className={`lg:col-span-7 flex flex-col justify-between text-left ${
+                          isEven ? "order-2 lg:order-1" : "order-2 lg:order-2"
+                        }`}
+                      >
+                        <div className="flex flex-wrap items-center gap-2 mb-1.5">
+                          <span
+                            className={`font-mono text-base sm:text-xl font-black ${
+                              isSompheareak ? "text-emerald-600" : "text-[#0A2540] group-hover:text-amber-600"
+                            } transition-colors`}
+                          >
+                            {proj.number}
+                          </span>
+                          <h3
+                            className={`font-display font-black text-lg sm:text-2xl text-[#0A2540] leading-tight transition-colors ${
+                              isSompheareak ? "group-hover:text-emerald-700" : "group-hover:text-amber-600"
                             }`}
                           >
-                            <span>VISIT SITE</span>
-                            <ArrowUpRight
-                              className={`w-3.5 h-3.5 ${
-                                isSompheareak ? "text-emerald-200" : "text-amber-400"
-                              }`}
-                            />
-                          </a>
+                            {proj.title}
+                          </h3>
+                          <span
+                            className={`text-[10px] font-mono font-bold px-2 py-0.5 rounded-sm border ${
+                              isSompheareak
+                                ? "bg-emerald-100 text-emerald-800 border-emerald-300"
+                                : "bg-emerald-50 text-emerald-700 border-emerald-200"
+                            }`}
+                          >
+                            {proj.badge}
+                          </span>
+                        </div>
 
-                          {proj.githubUrl && (
+                        <p className="text-slate-700 text-xs sm:text-sm font-medium mb-3 leading-snug">
+                          {proj.tagline}
+                        </p>
+
+                        <ul className="space-y-1.5 mb-3.5 pl-0.5">
+                          {proj.highlights.map((h, i) => (
+                            <li key={i} className="flex items-start gap-2 text-xs sm:text-sm text-slate-600">
+                              <CheckCircle2
+                                className={`w-3.5 h-3.5 mt-0.5 shrink-0 ${
+                                  isSompheareak ? "text-emerald-600" : "text-emerald-500"
+                                }`}
+                              />
+                              <span>
+                                <strong className="text-[#0A2540] font-semibold">{h.label}</strong> {h.detail}
+                              </span>
+                            </li>
+                          ))}
+                        </ul>
+
+                        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 pt-2.5 border-t border-slate-200/80">
+                          <div className="flex flex-wrap gap-1.5">
+                            {proj.tech.map((t) => (
+                              <span
+                                key={t}
+                                className="px-2 py-0.5 rounded-sm bg-white border border-slate-200 text-[10px] font-mono font-semibold text-slate-600"
+                              >
+                                {t}
+                              </span>
+                            ))}
+                          </div>
+
+                          <div className="flex items-center gap-2 shrink-0">
                             <a
-                              href={proj.githubUrl}
+                              href={proj.liveUrl}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 min-h-[38px] rounded-full bg-white hover:bg-slate-100 text-[#0A2540] text-[11px] font-bold font-mono tracking-wider border border-slate-300 shadow-xs active:scale-95 transition-all cursor-pointer"
+                              className={`flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 px-4 py-2 min-h-[38px] rounded-sm text-[11px] font-bold font-mono tracking-wider shadow-sm active:scale-95 transition-all cursor-pointer ${
+                                isSompheareak
+                                  ? "bg-emerald-600 hover:bg-emerald-500 text-white"
+                                  : "bg-[#0A2540] hover:bg-[#07192C] text-white"
+                              }`}
                             >
-                              <GithubIcon className="w-3.5 h-3.5" />
-                              <span>CODE</span>
+                              <span>VISIT SITE</span>
+                              <ArrowUpRight
+                                className={`w-3.5 h-3.5 ${
+                                  isSompheareak ? "text-emerald-200" : "text-amber-400"
+                                }`}
+                              />
                             </a>
-                          )}
+
+                            {proj.githubUrl && (
+                              <a
+                                href={proj.githubUrl}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 min-h-[38px] rounded-sm bg-white hover:bg-slate-100 text-[#0A2540] text-[11px] font-bold font-mono tracking-wider border border-slate-300 shadow-xs active:scale-95 transition-all cursor-pointer"
+                              >
+                                <GithubIcon className="w-3.5 h-3.5" />
+                                <span>CODE</span>
+                              </a>
+                            )}
+                          </div>
                         </div>
                       </div>
                     </div>
-                  </div>
-                </ScrollScale>
-              </div>
-            );
-          })}
+                  </ScrollScale>
+                </div>
+              );
+            })}
+          </div>
         </div>
+
+        {/* Taobao-Style Quick Visual Directory: Small Vertical 1-by-1 Page Faces */}
+        <FadeUp delay={0.1}>
+          <div className="mt-10 sm:mt-14 pt-8 border-t border-slate-200">
+            <div className="flex items-center justify-between mb-4">
+              <div>
+                <span className="text-[10px] font-mono font-bold uppercase tracking-widest text-amber-600">
+                  QUICK VISUAL DIRECTORY
+                </span>
+                <h3 className="font-display font-black text-xl sm:text-2xl text-[#0A2540]">
+                  Tap Any Site Face To Launch Live
+                </h3>
+              </div>
+              <span className="text-xs font-mono text-slate-500 hidden sm:inline">
+                {realProjects.length} Live Builds
+              </span>
+            </div>
+
+            <div className="grid grid-cols-2 xs:grid-cols-3 sm:grid-cols-4 lg:grid-cols-7 gap-2.5 sm:gap-3">
+              {realProjects.map((proj) => {
+                const isSompheareak = proj.id === "sompheareak";
+                return (
+                  <a
+                    key={`taobao-${proj.id}`}
+                    href={proj.liveUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={`group block bg-white rounded-md border overflow-hidden shadow-xs hover:shadow-md transition-all duration-200 hover:-translate-y-0.5 ${
+                      isSompheareak
+                        ? "border-emerald-400 hover:border-emerald-600"
+                        : "border-slate-200 hover:border-[#0A2540]"
+                    }`}
+                  >
+                    {/* Vertical 1-by-1 / Portrait Page Face */}
+                    <div className="relative aspect-[3/4] w-full bg-slate-900 overflow-hidden">
+                      <Image
+                        src={proj.imageSrc}
+                        alt={`${proj.shortTitle} preview`}
+                        fill
+                        sizes="(max-width: 640px) 50vw, 15vw"
+                        className="object-cover object-top group-hover:scale-105 transition-transform duration-300"
+                      />
+                      <span
+                        className={`absolute top-1.5 left-1.5 px-1.5 py-0.5 rounded-sm text-[9px] font-mono font-bold ${
+                          isSompheareak
+                            ? "bg-emerald-500 text-white"
+                            : "bg-[#0A2540]/90 text-amber-400"
+                        }`}
+                      >
+                        {proj.number}
+                      </span>
+                    </div>
+
+                    {/* Compact Taobao-style Card Footer */}
+                    <div className="p-2 bg-white">
+                      <div className="flex items-center justify-between gap-1">
+                        <span className="font-display font-bold text-xs text-[#0A2540] truncate">
+                          {proj.shortTitle}
+                        </span>
+                        <ArrowUpRight className="w-3 h-3 text-slate-400 group-hover:text-amber-500 shrink-0" />
+                      </div>
+                      <div className="text-[10px] font-mono text-slate-500 truncate mt-0.5">
+                        {proj.category}
+                      </div>
+                    </div>
+                  </a>
+                );
+              })}
+            </div>
+          </div>
+        </FadeUp>
       </div>
     </section>
   );

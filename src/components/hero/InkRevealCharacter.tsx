@@ -336,11 +336,25 @@ export default function InkRevealCharacter() {
           className="object-contain w-full h-auto drop-shadow-[0_16px_36px_rgba(10,37,64,0.12)] filter contrast-[1.02]"
         />
 
-        {/* Realistic Watercolor Ink Reveal Interactive Canvas */}
-        <canvas
-          ref={canvasRef}
-          className="absolute inset-0 w-full h-full pointer-events-none z-20 mix-blend-multiply opacity-90 transition-opacity"
-        />
+        {/* Body-Fitted Watercolor Ink Reveal Canvas (Masked to Character Silhouette) */}
+        <div
+          className="absolute inset-0 pointer-events-none z-20"
+          style={{
+            WebkitMaskImage: "url('/assets/ming-cutout.webp')",
+            maskImage: "url('/assets/ming-cutout.webp')",
+            WebkitMaskSize: "contain",
+            maskSize: "contain",
+            WebkitMaskRepeat: "no-repeat",
+            maskRepeat: "no-repeat",
+            WebkitMaskPosition: "center bottom",
+            maskPosition: "center bottom",
+          }}
+        >
+          <canvas
+            ref={canvasRef}
+            className="w-full h-full pointer-events-none mix-blend-multiply opacity-90 transition-opacity will-change-transform"
+          />
+        </div>
 
         {/* Secondary Shimmer Pass for Holographic Glow on Inked Areas */}
         <div

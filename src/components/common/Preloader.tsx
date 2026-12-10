@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { StarLogoIcon } from "@/components/common/BrandIcons";
 
 export default function Preloader({ onComplete }: { onComplete?: () => void }) {
   const [progress, setProgress] = useState(0);
@@ -35,15 +36,14 @@ export default function Preloader({ onComplete }: { onComplete?: () => void }) {
             setTimeout(() => {
               setIsRemoved(true);
               if (onComplete) onComplete();
-            }, 400);
-          }, 100);
+            }, 650);
+          }, 120);
           return 100;
         }
-        // Fast, snappy preloader progression
-        const increment = Math.max(4, Math.floor(Math.random() * 12) + 6);
+        const increment = Math.max(4, Math.floor(Math.random() * 10) + 6);
         return Math.min(100, prev + increment);
       });
-    }, 20);
+    }, 22);
 
     return () => clearInterval(interval);
   }, [onComplete]);
@@ -52,22 +52,25 @@ export default function Preloader({ onComplete }: { onComplete?: () => void }) {
 
   return (
     <div
-      className={`fixed inset-0 z-50 flex flex-col items-center justify-center bg-[#07192C] text-white transition-transform duration-700 ease-[cubic-bezier(0.85,0,0.15,1)] ${
-        isLoaded ? "-translate-y-full pointer-events-none" : "translate-y-0"
+      className={`fixed inset-0 z-50 flex flex-col items-center justify-center bg-[#07192C] text-white transition-all duration-700 ease-[cubic-bezier(0.76,0,0.24,1)] ${
+        isLoaded ? "translate-y-full opacity-95 pointer-events-none" : "translate-y-0 opacity-100"
       }`}
     >
       {/* Background Subtle Grid Texture */}
       <div className="absolute inset-0 bg-graph-grid opacity-15 pointer-events-none" />
 
-      {/* Floating Accent Sparkle */}
-      <div className="absolute top-1/4 right-1/4 w-8 h-8 bg-[#F59E0B] sparkle-star animate-pulse" />
-      <div className="absolute bottom-1/3 left-1/4 w-6 h-6 bg-[#10B981] sparkle-star animate-bounce" />
+      {/* Top melt-wave accent when sliding to bottom */}
+      <div className="absolute -top-8 inset-x-0 h-10 bg-[#07192C] rounded-t-[100%] pointer-events-none" />
 
       <div className="relative z-10 flex flex-col items-center max-w-sm px-6 text-center">
-        {/* Monogram Badge */}
-        <div className="w-14 h-14 mb-8 rounded-2xl bg-gradient-to-br from-[#F59E0B] to-[#FBBF24] p-[2px] shadow-lg shadow-amber-500/20">
-          <div className="w-full h-full bg-[#0A2540] rounded-[14px] flex items-center justify-center font-bold tracking-widest text-amber-400 font-mono text-xl">
-            MS
+        {/* Star Logo Melting Into Screen */}
+        <div className="relative w-20 h-20 mb-7 flex items-center justify-center">
+          <div
+            className="absolute inset-0 rounded-full bg-amber-400/25 blur-xl animate-pulse"
+            aria-hidden="true"
+          />
+          <div className="relative w-16 h-16 rounded-2xl bg-[#0A2540] border border-amber-400/40 flex items-center justify-center shadow-2xl shadow-amber-500/20 animate-[starMeltIn_0.75s_cubic-bezier(0.16,1,0.3,1)_both]">
+            <StarLogoIcon className="w-10 h-10 text-amber-400 drop-shadow-[0_0_12px_rgba(245,158,11,0.6)]" />
           </div>
         </div>
 
@@ -76,7 +79,7 @@ export default function Preloader({ onComplete }: { onComplete?: () => void }) {
           MING STAR • FREELANCE WEB DEV
         </div>
         <div className="font-display text-2xl font-bold tracking-tight text-white mb-6">
-          Initializing Digital Experience
+          Building Trust &amp; Digital Craft
         </div>
 
         {/* Progress bar container */}

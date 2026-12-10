@@ -179,18 +179,18 @@ export default function TransformationReliefSection() {
 
         </div>
 
-        {/* Clear Comparison Table (No Clutter, High Contrast) */}
-        <div className="bg-white rounded-2xl sm:rounded-3xl border border-slate-200 shadow-lg overflow-hidden mb-12 sm:mb-16">
-          <div className="p-5 sm:p-6 bg-slate-50 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        {/* Clear Comparison Table (High-Visibility Outline) */}
+        <div className="bg-white rounded-2xl sm:rounded-3xl border-2 border-[#0A2540] shadow-xl ring-4 ring-slate-900/5 overflow-hidden mb-12 sm:mb-16">
+          <div className="p-5 sm:p-6 bg-slate-100/90 border-b-2 border-[#0A2540]/20 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
               <h3 className="font-display font-bold text-lg text-[#0A2540]">
                 Side-by-Side Deliverable Matrix
               </h3>
-              <p className="text-xs font-mono text-slate-500 mt-0.5">
+              <p className="text-xs font-mono text-slate-600 mt-0.5">
                 Clear comparison across deliverables, speed, and ownership
               </p>
             </div>
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 text-xs font-mono font-bold self-start sm:self-auto">
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-300 text-xs font-mono font-bold self-start sm:self-auto">
               <span className="w-2 h-2 rounded-full bg-emerald-500" />
               DIRECT SENIOR DEV ADVANTAGE
             </span>
@@ -199,23 +199,23 @@ export default function TransformationReliefSection() {
           <div className="overflow-x-auto no-scrollbar">
             <table className="w-full text-left border-collapse min-w-[680px]">
               <thead>
-                <tr className="border-b border-slate-200 text-xs font-mono font-bold uppercase tracking-wider text-slate-600 bg-white">
-                  <th className="p-4 sm:p-5 w-1/4">Criteria</th>
-                  <th className="p-4 sm:p-5 w-1/3 bg-[#0A2540] text-amber-400">
+                <tr className="border-b-2 border-slate-300 text-xs font-mono font-bold uppercase tracking-wider text-slate-700 bg-slate-50">
+                  <th className="p-4 sm:p-5 w-1/4 border-r border-slate-200">Criteria</th>
+                  <th className="p-4 sm:p-5 w-1/3 bg-[#0A2540] text-amber-400 border-x-2 border-amber-400">
                     Ming Star (Direct Senior)
                   </th>
-                  <th className="p-4 sm:p-5 w-1/5 text-slate-600">Traditional Agency</th>
-                  <th className="p-4 sm:p-5 w-1/5 text-slate-600">Cheap Marketplace</th>
+                  <th className="p-4 sm:p-5 w-1/5 text-slate-700 border-r border-slate-200">Traditional Agency</th>
+                  <th className="p-4 sm:p-5 w-1/5 text-slate-700">Cheap Marketplace</th>
                 </tr>
               </thead>
 
-              <tbody className="divide-y divide-slate-100 text-xs sm:text-sm font-sans text-slate-700">
+              <tbody className="divide-y divide-slate-200 text-xs sm:text-sm font-sans text-slate-700">
                 {comparisonRows.map((row, idx) => (
-                  <tr key={idx} className="hover:bg-slate-50/60 transition-colors">
-                    <td className="p-4 sm:p-5 font-semibold text-[#0A2540]">
+                  <tr key={idx} className="hover:bg-slate-50/80 transition-colors">
+                    <td className="p-4 sm:p-5 font-semibold text-[#0A2540] border-r border-slate-200">
                       {row.feature}
                     </td>
-                    <td className="p-4 sm:p-5 bg-amber-400/5 font-semibold text-[#0A2540] border-x border-amber-400/20">
+                    <td className="p-4 sm:p-5 bg-amber-400/10 font-semibold text-[#0A2540] border-x-2 border-amber-400/60">
                       <div className="flex items-start gap-2">
                         <Check className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5 stroke-[2.5]" />
                         <span>{row.mingStar}</span>
